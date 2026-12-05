@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Eigenfolio logo">
+  <rect width="48" height="48" rx="12" fill="#1b4965"/>
+  <path d="M10 33 L19 22 L26 28 L38 13" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="38" cy="13" r="3.2" fill="#8fd3f4"/>
+  <path d="M10 38 H38" stroke="#8fd3f4" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+</svg>

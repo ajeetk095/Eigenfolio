@@ -13,6 +13,7 @@ env/
 
 # Data & outputs
 *.csv
+!data/universes/*.csv
 *.pkl
 *.h5
 *.pt

@@ -1,7 +1,7 @@
 """Data download normalization tests; no network access is required."""
 import pandas as pd
 
-from src.data_loader import _extract_close
+from src.data.loader import _extract_close
 
 
 def test_extract_close_price_ticker_layout():
