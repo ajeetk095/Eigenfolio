@@ -102,7 +102,7 @@ REPORT_DIAGNOSTICS = {
 DEVELOPER = {
     'headline': 'Bridging code & capital.',
     'intro': ('Quantitative finance specialist with an M.Sc. in Financial '
-              'Engineering and a B.Tech in IT. I turn complex data into alpha '
+              'Engineering , M.Tech. in Computer Science & Engineering, and a B.Tech in IT. I turn complex data into alpha '
               'using Python, C++, SQL, and machine learning — from Markowitz '
               'Mean-Variance Optimization and Black-Litterman to Monte Carlo '
               'simulation and deep learning.'),
