@@ -92,5 +92,3 @@ def test_yfinance_provider_import():
 def test_buttons_import():
     import ui.buttons as b
     assert hasattr(b, "simulate_button") and hasattr(b, "live_test_toggle")
-EOF
-echo written
