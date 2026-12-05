@@ -149,3 +149,28 @@ Proceed to Deliverable 3 (config/universe.py + providers.yaml, all 48 venues)?
 
 Awaiting approval.<|end|><|start|>Write to=assistant<|channel|>analysis<|message|>File created successfully at: C:\Users\Ajeet Kumar\Downloads\Eigenfolio\ARCHITECTURE.md (file state is current in your context — no need to Read it back)<|end|><|start|>Assistant to=bash<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="command">
 echo done
+---
+
+## Implementation Status (added 2026-04-20 audit)
+
+Modules documented above that are **planned but not yet implemented** in this
+branch:
+
+- `sim/model_adapter.py`
+- `sim/engines/*`
+- `sim/registry.py`
+- `reproducibility.py`
+- `state/propagation.py`
+
+Present and working today:
+
+- `state/store.py` (central state store)
+- `data/provider_base.py`, `data/providers/yfinance_provider.py`
+- `data/cache.py`, `data/normalize.py`, `data/validate.py`
+- `config/universe.py` (48 venues), `config/providers.yaml`
+- `ui/buttons.py` (standardized button kit)
+- `views/live_simulation_v2.py` (feature-flagged)
+
+The live simulation engine currently lives in `src/simulation/*` and
+`src/models/*`; the `sim/*` layer is a future refactor target and is **not**
+required for the app to run.
