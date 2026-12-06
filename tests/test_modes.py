@@ -174,3 +174,12 @@ def test_both_mode_degrades_when_live_fails(monkeypatch):
     assert not at.exception, at.exception
     assert any('unavailable' in w.value for w in at.warning)
     get_result.clear()
+
+
+def test_quick_bar_run_button_runs_simulation():
+    at = AppTest.from_file(PAGE, default_timeout=120).run()
+    assert {'sim_run_top', 'sim_run_fab'} <= {b.key for b in at.button}
+    next(b for b in at.button if b.key == 'sim_run_top').click()
+    at.run()
+    assert not at.exception, at.exception
+    assert 'sim_result' in at.session_state

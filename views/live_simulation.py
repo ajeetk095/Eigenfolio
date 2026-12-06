@@ -86,6 +86,17 @@ tab_sim, tab_live, tab_macro, tab_dir = st.tabs(
     ['Simulation', 'Live market board', 'Macro & commodities', 'Markets directory'])
 
 with tab_sim:
+    # ---- quick bar: time range + Run; a floating Run button stays visible while scrolling ------------------------------
+    st.markdown("""<style>.st-key-sim_runbar{padding:.5rem .75rem;border:1px solid rgba(128,128,128,.35);
+    border-radius:.75rem}.st-key-sim_fab{position:fixed;right:1.5rem;bottom:1.25rem;z-index:1000;width:auto;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);border-radius:.6rem}</style>""", unsafe_allow_html=True)
+    runbar = st.container(key='sim_runbar')
+    with runbar:
+        qb1, qb2, qb3 = st.columns([1.3, 2.6, 1.3], vertical_alignment='center')
+        _presets = list(PRESETS)
+        _pref_range = get_pref('range') if get_pref('range') in _presets else DEFAULT_PRESET
+        preset = qb1.selectbox('Time range', _presets, index=_presets.index(_pref_range), key='sim_range',
+                               help='Simulated window. Earlier prices are also downloaded for the strategy lookback.')
     # ============================================================ 1. scope ==
     section('1 · Scope', 'Choose data source, markets, companies and period. Nothing runs until you press '
                          '“Run simulation”.')
@@ -230,12 +241,8 @@ with tab_sim:
     # ---- period ----------------------------------------------------------------------------------
     anchor_live, anchor_ref = today, min(REF_END, today)
     anchor = anchor_ref if mode == 'tested' else anchor_live
-    with filter_panel('Time range'):
+    with filter_panel('Time range', 'Pick the preset in the bar at the top; choose “Custom” for exact dates.'):
         a, b = st.columns([1, 1])
-        presets = list(PRESETS)
-        default_range = get_pref('range') if get_pref('range') in presets else DEFAULT_PRESET
-        preset = a.selectbox('Time range', presets, index=presets.index(default_range), key='sim_range',
-                             help='Simulated window. Earlier prices are also downloaded for the strategy lookback.')
         custom = None
         if preset == 'Custom':
             custom = b.date_input('Custom dates', value=(anchor - timedelta(days=365), anchor),
@@ -381,6 +388,22 @@ with tab_sim:
         r1, r2 = st.columns([1, 3], vertical_alignment='center')
         run = r1.button('Run simulation', type='primary', icon=':material/play_arrow:', width='stretch',
                         disabled=blocked, key='sim_run')
+        with runbar:
+            run_top = qb3.button('Run simulation', type='primary', icon=':material/play_arrow:',
+                                 width='stretch', disabled=blocked, key='sim_run_top',
+                                 help='Runs with the settings below (same as the button in step 3).')
+            _u = st.session_state.get('sim_universe')
+            qb2.caption(f'**{len(selected)}** instruments · {", ".join(BY_ID[v].short for v in venue_ids[:4])}'
+                        f'{"…" if len(venue_ids) > 4 else ""} · {start:%d %b %Y} → {end:%d %b %Y} · base {base_ccy} · '
+                        f'{STRATEGIES[strategy]["label"]} · '
+                        + ('synthetic demo' if demo else 'uploaded prices' if use_csv else
+                           f'live lists loaded {_u["at"]}' if (use_live_lists and _u and _u["key"] == ukey) else
+                           'press “Load live company lists” in Markets' if use_live_lists else 'bundled lists')
+                        + (' · ⚠ fix the checks in step 3' if blocked else ''))
+        with st.container(key='sim_fab'):
+            run_fab = st.button('Run simulation', type='primary', icon=':material/play_arrow:',
+                                disabled=blocked, key='sim_run_fab', help='Run with the current settings')
+        run = run or run_top or run_fab
         r2.caption(f'{len(selected)} instruments · base currency {base_ccy} · '
                    f'{"synthetic demo data" if demo else "uploaded prices" if use_csv else "Yahoo Finance prices"}')
         progress_slot = st.empty()
