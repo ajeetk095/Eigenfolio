@@ -1,0 +1,101 @@
+rank,symbol,yahoo,name,sector,market_cap_bn_usd
+1,AAPL,AAPL,Apple Inc.,Technology,5180
+2,NVDA,NVDA,NVIDIA Corporation,Technology,3930
+3,MSFT,MSFT,Microsoft Corporation,Technology,3890
+4,GOOGL,GOOGL,Alphabet Inc.,Communication Services,3640
+5,AMZN,AMZN,"Amazon.com, Inc.",Consumer Discretionary,2880
+6,SPCX,SPCX,Space Exploration Technologies Corp.,Industrials,1890
+7,AVGO,AVGO,Broadcom Inc.,Technology,1660
+8,META,META,"Meta Platforms, Inc.",Communication Services,1640
+9,TSLA,TSLA,"Tesla, Inc.",Consumer Discretionary,1540
+10,WMT,WMT,Walmart Inc.,Consumer Staples,1020
+11,MU,MU,"Micron Technology, Inc.",Technology,880.6
+12,AMD,AMD,"Advanced Micro Devices, Inc.",Technology,875.9
+13,ASML,ASML,ASML Holding N.V.,Technology,564.94
+14,COST,COST,Costco Wholesale Corporation,Consumer Staples,490.19
+15,PLTR,PLTR,Palantir Technologies Inc.,Technology,404.77
+16,CSCO,CSCO,"Cisco Systems, Inc.",Technology,376.53
+17,INTC,INTC,Intel Corporation,Technology,317.09
+18,AMAT,AMAT,"Applied Materials, Inc.",Technology,294.03
+19,LRCX,LRCX,Lam Research Corporation,Technology,282.21
+20,TXN,TXN,Texas Instruments Incorporated,Technology,277.42
+21,PANW,PANW,"Palo Alto Networks, Inc.",Technology,263.18
+22,NFLX,NFLX,"Netflix, Inc.",Communication Services,255.21
+23,AMGN,AMGN,Amgen Inc.,Health Care,251.89
+24,LIN,LIN,Linde plc,Materials,241.51
+25,CRWD,CRWD,"CrowdStrike Holdings, Inc.",Technology,232.53
+26,GILD,GILD,"Gilead Sciences, Inc.",Health Care,208.48
+27,ARM,ARM,Arm Holdings plc,Technology,203.87
+28,KLAC,KLAC,KLA Corporation,Technology,198.47
+29,PEP,PEP,"PepsiCo, Inc.",Consumer Staples,198.2
+30,ADI,ADI,"Analog Devices, Inc.",Technology,192.84
+31,SHOP,SHOP,Shopify Inc.,Technology,189.23
+32,QCOM,QCOM,QUALCOMM Incorporated,Technology,184.54
+33,TMUS,TMUS,"T-Mobile US, Inc.",Communication Services,180.02
+34,ISRG,ISRG,"Intuitive Surgical, Inc.",Health Care,153.77
+35,MRVL,MRVL,"Marvell Technology, Inc.",Technology,137.63
+36,VRTX,VRTX,Vertex Pharmaceuticals Incorporated,Health Care,136.56
+37,APP,APP,AppLovin Corporation,Technology,135.54
+38,SNDK,SNDK,Sandisk Corporation,Technology,125.93
+39,ADP,ADP,"Automatic Data Processing, Inc.",Industrials,122.35
+40,SBUX,SBUX,Starbucks Corporation,Consumer Discretionary,121.35
+41,STX,STX,Seagate Technology Holdings plc,Technology,121.27
+42,BKNG,BKNG,Booking Holdings Inc.,Consumer Discretionary,118.68
+43,PDD,PDD,PDD Holdings Inc.,Consumer Discretionary,112.41
+44,WDC,WDC,Western Digital Corporation,Technology,110.67
+45,ABNB,ABNB,"Airbnb, Inc.",Consumer Discretionary,109.74
+46,MAR,MAR,"Marriott International, Inc.",Consumer Discretionary,108.97
+47,CEG,CEG,Constellation Energy Corporation,Utilities,98.52
+48,REGN,REGN,"Regeneron Pharmaceuticals, Inc.",Health Care,95.88
+49,CSX,CSX,CSX Corporation,Industrials,95.88
+50,ADBE,ADBE,Adobe Inc.,Technology,94.61
+51,FTNT,FTNT,"Fortinet, Inc.",Technology,93.47
+52,INTU,INTU,Intuit Inc.,Technology,91.31
+53,MNST,MNST,Monster Beverage Corporation,Consumer Staples,90.95
+54,MRNA,MRNA,"Moderna, Inc.",Health Care,90.38
+55,CTAS,CTAS,Cintas Corporation,Industrials,89.83
+56,CMCSA,CMCSA,Comcast Corporation,Communication Services,89.34
+57,CDNS,CDNS,"Cadence Design Systems, Inc.",Technology,88.63
+58,SNPS,SNPS,"Synopsys, Inc.",Technology,87.23
+59,MDLZ,MDLZ,"Mondelez International, Inc.",Consumer Staples,85.49
+60,MELI,MELI,"MercadoLibre, Inc.",Consumer Discretionary,75.61
+61,DASH,DASH,"DoorDash, Inc.",Consumer Discretionary,74.77
+62,ROST,ROST,"Ross Stores, Inc.",Consumer Discretionary,74.01
+63,ORLY,ORLY,"O'Reilly Automotive, Inc.",Consumer Discretionary,73.94
+64,HON,HON,Honeywell International Inc.,Industrials,70.6
+65,AEP,AEP,"American Electric Power Company, Inc.",Utilities,70.34
+66,MPWR,MPWR,"Monolithic Power Systems, Inc.",Technology,67.81
+67,NXPI,NXPI,NXP Semiconductors N.V.,Technology,66.82
+68,DDOG,DDOG,"Datadog, Inc.",Technology,66.49
+69,FAST,FAST,Fastenal Company,Industrials,63.32
+70,PCAR,PCAR,PACCAR Inc,Industrials,56.16
+71,IDXX,IDXX,"IDEXX Laboratories, Inc.",Health Care,55.48
+72,ADSK,ADSK,"Autodesk, Inc.",Technology,55.27
+73,LITE,LITE,Lumentum Holdings Inc.,Technology,54.1
+74,XEL,XEL,Xcel Energy Inc.,Utilities,52.38
+75,HONA,HONA,Honeywell Aerospace Inc.,Industrials,52.31
+76,CCEP,CCEP,Coca-Cola Europacific Partners PLC,Consumer Staples,51.93
+77,FANG,FANG,"Diamondback Energy, Inc.",Energy,51.63
+78,KDP,KDP,Keurig Dr Pepper Inc.,Consumer Staples,51.56
+79,PYPL,PYPL,"PayPal Holdings, Inc.",Financials,49.24
+80,BKR,BKR,Baker Hughes Company,Energy,49.1
+81,EXC,EXC,Exelon Corporation,Utilities,47.86
+82,ROP,ROP,"Roper Technologies, Inc.",Technology,47.54
+83,TRI,TRI,Thomson Reuters Corporation,Industrials,47.42
+84,WDAY,WDAY,"Workday, Inc.",Technology,47.34
+85,MSTR,MSTR,Strategy Inc,Technology,47.14
+86,FER,FER,Ferrovial N.V.,Industrials,44.26
+87,TTWO,TTWO,"Take-Two Interactive Software, Inc.",Communication Services,42.65
+88,PAYX,PAYX,"Paychex, Inc.",Industrials,41.18
+89,TER,TER,"Teradyne, Inc.",Technology,38.96
+90,RKLB,RKLB,Rocket Lab Corporation,Industrials,38.89
+91,ALAB,ALAB,"Astera Labs, Inc.",Technology,38.77
+92,GEHC,GEHC,GE HealthCare Technologies Inc.,Health Care,37.54
+93,ODFL,ODFL,"Old Dominion Freight Line, Inc.",Industrials,35.96
+94,NBIS,NBIS,Nebius Group N.V.,Technology,33.96
+95,MCHP,MCHP,Microchip Technology Incorporated,Technology,33.57
+96,DXCM,DXCM,"DexCom, Inc.",Health Care,31.08
+97,CRWV,CRWV,"CoreWeave, Inc.",Technology,29.55
+98,CPRT,CPRT,"Copart, Inc.",Industrials,29.49
+99,AXON,AXON,"Axon Enterprise, Inc.",Industrials,25.69
+100,ALNY,ALNY,"Alnylam Pharmaceuticals, Inc.",Health Care,22.11

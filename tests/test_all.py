@@ -14,11 +14,11 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src import config
-from src.backtesting import rolling_walk_forward
-from src.clustering import cluster_portfolio, correlation_distance, kmedoids_fit
-from src.denoising import lw_shrinkage
-from src.optimization import _scipy_max_sharpe, max_sharpe_weights
-from src.risk_metrics import (METRIC_KEYS, portfolio_metrics, risk_contributions,
+from src.models.backtesting import rolling_walk_forward
+from src.models.clustering import cluster_portfolio, correlation_distance, kmedoids_fit
+from src.models.denoising import lw_shrinkage
+from src.models.optimization import _scipy_max_sharpe, max_sharpe_weights
+from src.models.risk_metrics import (METRIC_KEYS, portfolio_metrics, risk_contributions,
                               validate_weights)
 
 TICKERS = config.TICKERS

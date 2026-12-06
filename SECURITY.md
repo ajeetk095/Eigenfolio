@@ -17,7 +17,12 @@ findings.
 ### Secrets & credentials
 - No hardcoded API keys, passwords or tokens anywhere in the codebase.
 - The app runs with **zero credentials**: Yahoo Finance public endpoints need no key.
-- `.env.example` documents optional future keys; `.gitignore` blocks real `.env`
+- Optional provider keys (FRED, EIA, Polygon, FMP, Alpha Vantage, OilPriceAPI) are read only from Streamlit
+  secrets or environment variables (`src/data/secrets.py`). The UI shows presence only; keys are redacted from
+  every error message, sent in headers where the API allows it, and never logged or cached.
+- Uploaded CSV prices are parsed in memory only (5 MB / 300 columns cap, numeric validation) and are never
+  executed or stored.
+- `.env.example` documents optional keys; `.gitignore` blocks real `.env`
   files and `.streamlit/secrets.toml`.
 - Error messages are generic; internal paths, stack traces and provider URLs
   are never surfaced to users (`src/security.py: safe_error_message`).
@@ -48,8 +53,8 @@ findings.
 ```bash
 pip install pip-audit bandit ruff pytest
 pip-audit -r requirements.txt
-bandit -r src/ app.py pages/
-ruff check src/ app.py pages/
+bandit -r src/ app.py views/
+ruff check src/ app.py views/
 python -m pytest tests/ -v
 ```
 

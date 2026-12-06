@@ -1,0 +1,466 @@
+venue,country,yahoo,name,sector,currency
+ICE,United States,JPM,JPMorgan Chase,Financial Services,USD
+ICE,United States,BRK-B,Berkshire Hathaway,Financial Services,USD
+ICE,United States,XOM,Exxon Mobil,Energy,USD
+ICE,United States,JNJ,Johnson & Johnson,Healthcare,USD
+ICE,United States,V,Visa,Financial Services,USD
+ICE,United States,MA,Mastercard,Financial Services,USD
+ICE,United States,PG,Procter & Gamble,Consumer Defensive,USD
+ICE,United States,HD,Home Depot,Consumer Cyclical,USD
+ICE,United States,BAC,Bank of America,Financial Services,USD
+ICE,United States,CVX,Chevron,Energy,USD
+ICE,United States,KO,Coca-Cola,Consumer Defensive,USD
+ICE,United States,DIS,Walt Disney,Communication Services,USD
+ICE,United States,ORCL,Oracle,Technology,USD
+ICE,United States,MCD,McDonald's,Consumer Cyclical,USD
+ICE,United States,UNH,UnitedHealth,Healthcare,USD
+ICE,United States,LLY,Eli Lilly,Healthcare,USD
+BSE,India,RELIANCE.BO,Reliance Industries,Energy,INR
+BSE,India,TCS.BO,Tata Consultancy Services,Technology,INR
+BSE,India,HDFCBANK.BO,HDFC Bank,Financial Services,INR
+BSE,India,INFY.BO,Infosys,Technology,INR
+BSE,India,ICICIBANK.BO,ICICI Bank,Financial Services,INR
+BSE,India,HINDUNILVR.BO,Hindustan Unilever,Consumer Defensive,INR
+BSE,India,ITC.BO,ITC,Consumer Defensive,INR
+BSE,India,SBIN.BO,State Bank of India,Financial Services,INR
+BSE,India,BHARTIARTL.BO,Bharti Airtel,Communication Services,INR
+BSE,India,KOTAKBANK.BO,Kotak Mahindra Bank,Financial Services,INR
+BSE,India,LT.BO,Larsen & Toubro,Industrials,INR
+BSE,India,AXISBANK.BO,Axis Bank,Financial Services,INR
+JPX,Japan,7203.T,Toyota Motor,Consumer Cyclical,JPY
+JPX,Japan,6758.T,Sony Group,Technology,JPY
+JPX,Japan,9984.T,SoftBank Group,Communication Services,JPY
+JPX,Japan,8306.T,Mitsubishi UFJ Financial,Financial Services,JPY
+JPX,Japan,6861.T,Keyence,Technology,JPY
+JPX,Japan,9432.T,NTT,Communication Services,JPY
+JPX,Japan,8035.T,Tokyo Electron,Technology,JPY
+JPX,Japan,6098.T,Recruit Holdings,Industrials,JPY
+JPX,Japan,7974.T,Nintendo,Communication Services,JPY
+JPX,Japan,4063.T,Shin-Etsu Chemical,Basic Materials,JPY
+JPX,Japan,6501.T,Hitachi,Industrials,JPY
+JPX,Japan,9983.T,Fast Retailing,Consumer Cyclical,JPY
+JPX,Japan,8058.T,Mitsubishi Corp,Industrials,JPY
+JPX,Japan,4502.T,Takeda Pharmaceutical,Healthcare,JPY
+JPX,Japan,7267.T,Honda Motor,Consumer Cyclical,JPY
+EURONEXT,France,MC.PA,LVMH,Consumer Cyclical,EUR
+EURONEXT,France,OR.PA,L'Oreal,Consumer Defensive,EUR
+EURONEXT,France,TTE.PA,TotalEnergies,Energy,EUR
+EURONEXT,France,SAN.PA,Sanofi,Healthcare,EUR
+EURONEXT,France,AIR.PA,Airbus,Industrials,EUR
+EURONEXT,France,SU.PA,Schneider Electric,Industrials,EUR
+EURONEXT,France,BNP.PA,BNP Paribas,Financial Services,EUR
+EURONEXT,France,RMS.PA,Hermes,Consumer Cyclical,EUR
+EURONEXT,France,AI.PA,Air Liquide,Basic Materials,EUR
+EURONEXT,France,CS.PA,AXA,Financial Services,EUR
+EURONEXT,Netherlands,ASML.AS,ASML Holding,Technology,EUR
+EURONEXT,Netherlands,INGA.AS,ING Groep,Financial Services,EUR
+EURONEXT,Netherlands,PHIA.AS,Koninklijke Philips,Healthcare,EUR
+EURONEXT,Netherlands,HEIA.AS,Heineken,Consumer Defensive,EUR
+EURONEXT,Netherlands,AD.AS,Ahold Delhaize,Consumer Defensive,EUR
+EURONEXT,Netherlands,ADYEN.AS,Adyen,Financial Services,EUR
+EURONEXT,Italy,ENI.MI,Eni,Energy,EUR
+EURONEXT,Italy,ISP.MI,Intesa Sanpaolo,Financial Services,EUR
+EURONEXT,Italy,UCG.MI,UniCredit,Financial Services,EUR
+EURONEXT,Italy,ENEL.MI,Enel,Utilities,EUR
+EURONEXT,Italy,RACE.MI,Ferrari,Consumer Cyclical,EUR
+EURONEXT,Belgium,ABI.BR,Anheuser-Busch InBev,Consumer Defensive,EUR
+EURONEXT,Belgium,UCB.BR,UCB,Healthcare,EUR
+EURONEXT,Portugal,EDP.LS,EDP,Utilities,EUR
+EURONEXT,Portugal,GALP.LS,Galp Energia,Energy,EUR
+EURONEXT,Norway,EQNR.OL,Equinor,Energy,NOK
+EURONEXT,Norway,DNB.OL,DNB Bank,Financial Services,NOK
+EURONEXT,Ireland,RYA.IR,Ryanair,Industrials,EUR
+EURONEXT,Ireland,KRZ.IR,Kerry Group,Consumer Defensive,EUR
+DB,Germany,SAP.DE,SAP,Technology,EUR
+DB,Germany,SIE.DE,Siemens,Industrials,EUR
+DB,Germany,ALV.DE,Allianz,Financial Services,EUR
+DB,Germany,DTE.DE,Deutsche Telekom,Communication Services,EUR
+DB,Germany,MBG.DE,Mercedes-Benz Group,Consumer Cyclical,EUR
+DB,Germany,BMW.DE,BMW,Consumer Cyclical,EUR
+DB,Germany,VOW3.DE,Volkswagen,Consumer Cyclical,EUR
+DB,Germany,BAS.DE,BASF,Basic Materials,EUR
+DB,Germany,IFX.DE,Infineon,Technology,EUR
+DB,Germany,MUV2.DE,Munich Re,Financial Services,EUR
+DB,Germany,ADS.DE,Adidas,Consumer Cyclical,EUR
+DB,Germany,DBK.DE,Deutsche Bank,Financial Services,EUR
+DB,Germany,DHL.DE,Deutsche Post (DHL),Industrials,EUR
+DB,Germany,RWE.DE,RWE,Utilities,EUR
+LSEG,United Kingdom,SHEL.L,Shell,Energy,GBp
+LSEG,United Kingdom,AZN.L,AstraZeneca,Healthcare,GBp
+LSEG,United Kingdom,HSBA.L,HSBC Holdings,Financial Services,GBp
+LSEG,United Kingdom,ULVR.L,Unilever,Consumer Defensive,GBp
+LSEG,United Kingdom,BP.L,BP,Energy,GBp
+LSEG,United Kingdom,GSK.L,GSK,Healthcare,GBp
+LSEG,United Kingdom,RIO.L,Rio Tinto,Basic Materials,GBp
+LSEG,United Kingdom,DGE.L,Diageo,Consumer Defensive,GBp
+LSEG,United Kingdom,BATS.L,British American Tobacco,Consumer Defensive,GBp
+LSEG,United Kingdom,LSEG.L,London Stock Exchange Group,Financial Services,GBp
+LSEG,United Kingdom,BARC.L,Barclays,Financial Services,GBp
+LSEG,United Kingdom,LLOY.L,Lloyds Banking Group,Financial Services,GBp
+LSEG,United Kingdom,VOD.L,Vodafone,Communication Services,GBp
+LSEG,United Kingdom,REL.L,RELX,Industrials,GBp
+LSEG,United Kingdom,NG.L,National Grid,Utilities,GBp
+HKEX,Hong Kong,0700.HK,Tencent Holdings,Communication Services,HKD
+HKEX,Hong Kong,9988.HK,Alibaba Group,Consumer Cyclical,HKD
+HKEX,Hong Kong,0005.HK,HSBC Holdings,Financial Services,HKD
+HKEX,Hong Kong,1299.HK,AIA Group,Financial Services,HKD
+HKEX,Hong Kong,3690.HK,Meituan,Consumer Cyclical,HKD
+HKEX,Hong Kong,0941.HK,China Mobile,Communication Services,HKD
+HKEX,Hong Kong,0388.HK,Hong Kong Exchanges & Clearing,Financial Services,HKD
+HKEX,Hong Kong,1810.HK,Xiaomi,Technology,HKD
+HKEX,Hong Kong,2318.HK,Ping An Insurance,Financial Services,HKD
+HKEX,Hong Kong,0939.HK,China Construction Bank,Financial Services,HKD
+HKEX,Hong Kong,1398.HK,ICBC,Financial Services,HKD
+HKEX,Hong Kong,0883.HK,CNOOC,Energy,HKD
+HKEX,Hong Kong,9999.HK,NetEase,Communication Services,HKD
+SGX,Singapore,D05.SI,DBS Group,Financial Services,SGD
+SGX,Singapore,O39.SI,OCBC,Financial Services,SGD
+SGX,Singapore,U11.SI,United Overseas Bank,Financial Services,SGD
+SGX,Singapore,Z74.SI,Singapore Telecommunications,Communication Services,SGD
+SGX,Singapore,C6L.SI,Singapore Airlines,Industrials,SGD
+SGX,Singapore,F34.SI,Wilmar International,Consumer Defensive,SGD
+SGX,Singapore,G13.SI,Genting Singapore,Consumer Cyclical,SGD
+SGX,Singapore,BN4.SI,Keppel,Industrials,SGD
+SGX,Singapore,C38U.SI,CapitaLand Integrated Commercial Trust,Real Estate,SGD
+SGX,Singapore,A17U.SI,CapitaLand Ascendas REIT,Real Estate,SGD
+SGX,Singapore,S68.SI,Singapore Exchange,Financial Services,SGD
+B3,Brazil,PETR4.SA,Petrobras,Energy,BRL
+B3,Brazil,VALE3.SA,Vale,Basic Materials,BRL
+B3,Brazil,ITUB4.SA,Itau Unibanco,Financial Services,BRL
+B3,Brazil,BBDC4.SA,Bradesco,Financial Services,BRL
+B3,Brazil,BBAS3.SA,Banco do Brasil,Financial Services,BRL
+B3,Brazil,ABEV3.SA,Ambev,Consumer Defensive,BRL
+B3,Brazil,WEGE3.SA,WEG,Industrials,BRL
+B3,Brazil,B3SA3.SA,B3,Financial Services,BRL
+B3,Brazil,RENT3.SA,Localiza,Industrials,BRL
+B3,Brazil,SUZB3.SA,Suzano,Basic Materials,BRL
+B3,Brazil,JBSS3.SA,JBS,Consumer Defensive,BRL
+B3,Brazil,EQTL3.SA,Equatorial,Utilities,BRL
+B3,Brazil,RADL3.SA,RaiaDrogasil,Healthcare,BRL
+B3,Brazil,LREN3.SA,Lojas Renner,Consumer Cyclical,BRL
+B3,Brazil,ELET3.SA,Eletrobras,Utilities,BRL
+TMX,Canada,RY.TO,Royal Bank of Canada,Financial Services,CAD
+TMX,Canada,TD.TO,Toronto-Dominion Bank,Financial Services,CAD
+TMX,Canada,ENB.TO,Enbridge,Energy,CAD
+TMX,Canada,CNQ.TO,Canadian Natural Resources,Energy,CAD
+TMX,Canada,SHOP.TO,Shopify,Technology,CAD
+TMX,Canada,BN.TO,Brookfield Corp,Financial Services,CAD
+TMX,Canada,CP.TO,Canadian Pacific Kansas City,Industrials,CAD
+TMX,Canada,CNR.TO,Canadian National Railway,Industrials,CAD
+TMX,Canada,BMO.TO,Bank of Montreal,Financial Services,CAD
+TMX,Canada,BNS.TO,Bank of Nova Scotia,Financial Services,CAD
+TMX,Canada,SU.TO,Suncor Energy,Energy,CAD
+TMX,Canada,TRP.TO,TC Energy,Energy,CAD
+TMX,Canada,ATD.TO,Alimentation Couche-Tard,Consumer Defensive,CAD
+TMX,Canada,CSU.TO,Constellation Software,Technology,CAD
+TMX,Canada,AEM.TO,Agnico Eagle Mines,Basic Materials,CAD
+NASDAQ,Sweden,VOLV-B.ST,Volvo,Industrials,SEK
+NASDAQ,Sweden,ERIC-B.ST,Ericsson,Technology,SEK
+NASDAQ,Sweden,ATCO-A.ST,Atlas Copco,Industrials,SEK
+NASDAQ,Sweden,INVE-B.ST,Investor AB,Financial Services,SEK
+NASDAQ,Sweden,SEB-A.ST,SEB,Financial Services,SEK
+NASDAQ,Sweden,HM-B.ST,H&M,Consumer Cyclical,SEK
+NASDAQ,Sweden,SAND.ST,Sandvik,Industrials,SEK
+NASDAQ,Sweden,ABB.ST,ABB,Industrials,SEK
+NASDAQ,Denmark,NOVO-B.CO,Novo Nordisk,Healthcare,DKK
+NASDAQ,Denmark,MAERSK-B.CO,A.P. Moller-Maersk,Industrials,DKK
+NASDAQ,Denmark,DSV.CO,DSV,Industrials,DKK
+NASDAQ,Denmark,VWS.CO,Vestas Wind Systems,Industrials,DKK
+NASDAQ,Denmark,CARL-B.CO,Carlsberg,Consumer Defensive,DKK
+NASDAQ,Finland,NOKIA.HE,Nokia,Technology,EUR
+NASDAQ,Finland,NESTE.HE,Neste,Energy,EUR
+NASDAQ,Finland,FORTUM.HE,Fortum,Utilities,EUR
+NASDAQ,Finland,KNEBV.HE,Kone,Industrials,EUR
+NASDAQ,Finland,SAMPO.HE,Sampo,Financial Services,EUR
+BURSA,Malaysia,1155.KL,Malayan Banking,Financial Services,MYR
+BURSA,Malaysia,1295.KL,Public Bank,Financial Services,MYR
+BURSA,Malaysia,1023.KL,CIMB Group,Financial Services,MYR
+BURSA,Malaysia,5347.KL,Tenaga Nasional,Utilities,MYR
+BURSA,Malaysia,5225.KL,IHH Healthcare,Healthcare,MYR
+BURSA,Malaysia,6033.KL,Petronas Gas,Utilities,MYR
+BURSA,Malaysia,5183.KL,Petronas Chemicals,Basic Materials,MYR
+BURSA,Malaysia,4707.KL,Nestle Malaysia,Consumer Defensive,MYR
+BURSA,Malaysia,3182.KL,Genting,Consumer Cyclical,MYR
+BURSA,Malaysia,1066.KL,RHB Bank,Financial Services,MYR
+BURSA,Malaysia,5819.KL,Hong Leong Bank,Financial Services,MYR
+BURSA,Malaysia,6888.KL,Axiata,Communication Services,MYR
+BIST,Turkey,THYAO.IS,Turkish Airlines,Industrials,TRY
+BIST,Turkey,GARAN.IS,Garanti BBVA,Financial Services,TRY
+BIST,Turkey,AKBNK.IS,Akbank,Financial Services,TRY
+BIST,Turkey,ASELS.IS,Aselsan,Industrials,TRY
+BIST,Turkey,BIMAS.IS,BIM Magazalar,Consumer Defensive,TRY
+BIST,Turkey,EREGL.IS,Eregli Demir Celik,Basic Materials,TRY
+BIST,Turkey,KCHOL.IS,Koc Holding,Industrials,TRY
+BIST,Turkey,SAHOL.IS,Sabanci Holding,Financial Services,TRY
+BIST,Turkey,TUPRS.IS,Tupras,Energy,TRY
+BIST,Turkey,ISCTR.IS,Is Bankasi,Financial Services,TRY
+BIST,Turkey,YKBNK.IS,Yapi Kredi,Financial Services,TRY
+BIST,Turkey,SISE.IS,Sisecam,Industrials,TRY
+BIST,Turkey,TCELL.IS,Turkcell,Communication Services,TRY
+BIST,Turkey,FROTO.IS,Ford Otosan,Consumer Cyclical,TRY
+BIST,Turkey,PGSUS.IS,Pegasus,Industrials,TRY
+JSE,South Africa,NPN.JO,Naspers,Consumer Cyclical,ZAc
+JSE,South Africa,SOL.JO,Sasol,Energy,ZAc
+JSE,South Africa,FSR.JO,FirstRand,Financial Services,ZAc
+JSE,South Africa,SBK.JO,Standard Bank,Financial Services,ZAc
+JSE,South Africa,AGL.JO,Anglo American,Basic Materials,ZAc
+JSE,South Africa,BHG.JO,BHP Group,Basic Materials,ZAc
+JSE,South Africa,MTN.JO,MTN Group,Communication Services,ZAc
+JSE,South Africa,SHP.JO,Shoprite,Consumer Defensive,ZAc
+JSE,South Africa,CPI.JO,Capitec,Financial Services,ZAc
+JSE,South Africa,GFI.JO,Gold Fields,Basic Materials,ZAc
+JSE,South Africa,ABG.JO,Absa Group,Financial Services,ZAc
+JSE,South Africa,VOD.JO,Vodacom,Communication Services,ZAc
+JSE,South Africa,IMP.JO,Impala Platinum,Basic Materials,ZAc
+ASX,Australia,BHP.AX,BHP Group,Basic Materials,AUD
+ASX,Australia,CBA.AX,Commonwealth Bank,Financial Services,AUD
+ASX,Australia,CSL.AX,CSL,Healthcare,AUD
+ASX,Australia,NAB.AX,National Australia Bank,Financial Services,AUD
+ASX,Australia,WBC.AX,Westpac,Financial Services,AUD
+ASX,Australia,ANZ.AX,ANZ Group,Financial Services,AUD
+ASX,Australia,WES.AX,Wesfarmers,Consumer Cyclical,AUD
+ASX,Australia,MQG.AX,Macquarie Group,Financial Services,AUD
+ASX,Australia,FMG.AX,Fortescue,Basic Materials,AUD
+ASX,Australia,WDS.AX,Woodside Energy,Energy,AUD
+ASX,Australia,TLS.AX,Telstra,Communication Services,AUD
+ASX,Australia,GMG.AX,Goodman Group,Real Estate,AUD
+ASX,Australia,WOW.AX,Woolworths Group,Consumer Defensive,AUD
+ASX,Australia,RIO.AX,Rio Tinto,Basic Materials,AUD
+ASX,Australia,TCL.AX,Transurban,Industrials,AUD
+KRX,South Korea,005930.KS,Samsung Electronics,Technology,KRW
+KRX,South Korea,000660.KS,SK Hynix,Technology,KRW
+KRX,South Korea,373220.KS,LG Energy Solution,Industrials,KRW
+KRX,South Korea,207940.KS,Samsung Biologics,Healthcare,KRW
+KRX,South Korea,005380.KS,Hyundai Motor,Consumer Cyclical,KRW
+KRX,South Korea,035420.KS,Naver,Communication Services,KRW
+KRX,South Korea,051910.KS,LG Chem,Basic Materials,KRW
+KRX,South Korea,006400.KS,Samsung SDI,Technology,KRW
+KRX,South Korea,035720.KS,Kakao,Communication Services,KRW
+KRX,South Korea,105560.KS,KB Financial Group,Financial Services,KRW
+KRX,South Korea,055550.KS,Shinhan Financial,Financial Services,KRW
+KRX,South Korea,068270.KS,Celltrion,Healthcare,KRW
+KRX,South Korea,012330.KS,Hyundai Mobis,Consumer Cyclical,KRW
+KRX,South Korea,000270.KS,Kia,Consumer Cyclical,KRW
+KRX,South Korea,247540.KQ,Ecopro BM,Industrials,KRW
+SSE,China,600519.SS,Kweichow Moutai,Consumer Defensive,CNY
+SSE,China,601318.SS,Ping An Insurance,Financial Services,CNY
+SSE,China,601398.SS,ICBC,Financial Services,CNY
+SSE,China,600036.SS,China Merchants Bank,Financial Services,CNY
+SSE,China,601288.SS,Agricultural Bank of China,Financial Services,CNY
+SSE,China,600900.SS,China Yangtze Power,Utilities,CNY
+SSE,China,601857.SS,PetroChina,Energy,CNY
+SSE,China,600276.SS,Jiangsu Hengrui,Healthcare,CNY
+SSE,China,601166.SS,Industrial Bank,Financial Services,CNY
+SSE,China,600030.SS,CITIC Securities,Financial Services,CNY
+SSE,China,601899.SS,Zijin Mining,Basic Materials,CNY
+SSE,China,600028.SS,Sinopec,Energy,CNY
+SZSE,China,000858.SZ,Wuliangye Yibin,Consumer Defensive,CNY
+SZSE,China,000333.SZ,Midea Group,Consumer Cyclical,CNY
+SZSE,China,300750.SZ,CATL,Industrials,CNY
+SZSE,China,002594.SZ,BYD,Consumer Cyclical,CNY
+SZSE,China,000651.SZ,Gree Electric,Consumer Cyclical,CNY
+SZSE,China,002415.SZ,Hikvision,Technology,CNY
+SZSE,China,300059.SZ,East Money Information,Financial Services,CNY
+SZSE,China,000001.SZ,Ping An Bank,Financial Services,CNY
+SZSE,China,002475.SZ,Luxshare Precision,Technology,CNY
+SZSE,China,300760.SZ,Mindray,Healthcare,CNY
+SZSE,China,000002.SZ,China Vanke,Real Estate,CNY
+SZSE,China,002714.SZ,Muyuan Foods,Consumer Defensive,CNY
+TADAWUL,Saudi Arabia,2222.SR,Saudi Aramco,Energy,SAR
+TADAWUL,Saudi Arabia,1120.SR,Al Rajhi Bank,Financial Services,SAR
+TADAWUL,Saudi Arabia,2010.SR,SABIC,Basic Materials,SAR
+TADAWUL,Saudi Arabia,1180.SR,Saudi National Bank,Financial Services,SAR
+TADAWUL,Saudi Arabia,7010.SR,stc,Communication Services,SAR
+TADAWUL,Saudi Arabia,2082.SR,ACWA Power,Utilities,SAR
+TADAWUL,Saudi Arabia,1211.SR,Maaden,Basic Materials,SAR
+TADAWUL,Saudi Arabia,1150.SR,Alinma Bank,Financial Services,SAR
+TADAWUL,Saudi Arabia,2280.SR,Almarai,Consumer Defensive,SAR
+TADAWUL,Saudi Arabia,1010.SR,Riyad Bank,Financial Services,SAR
+TADAWUL,Saudi Arabia,1140.SR,Bank Albilad,Financial Services,SAR
+SIX,Switzerland,NESN.SW,Nestle,Consumer Defensive,CHF
+SIX,Switzerland,ROG.SW,Roche,Healthcare,CHF
+SIX,Switzerland,NOVN.SW,Novartis,Healthcare,CHF
+SIX,Switzerland,UBSG.SW,UBS Group,Financial Services,CHF
+SIX,Switzerland,ZURN.SW,Zurich Insurance,Financial Services,CHF
+SIX,Switzerland,ABBN.SW,ABB,Industrials,CHF
+SIX,Switzerland,CFR.SW,Richemont,Consumer Cyclical,CHF
+SIX,Switzerland,SREN.SW,Swiss Re,Financial Services,CHF
+SIX,Switzerland,LONN.SW,Lonza,Healthcare,CHF
+SIX,Switzerland,SIKA.SW,Sika,Basic Materials,CHF
+SIX,Switzerland,GIVN.SW,Givaudan,Basic Materials,CHF
+SIX,Switzerland,HOLN.SW,Holcim,Basic Materials,CHF
+SIX,Switzerland,ALC.SW,Alcon,Healthcare,CHF
+SIX,Switzerland,PGHN.SW,Partners Group,Financial Services,CHF
+SIX,Switzerland,GEBN.SW,Geberit,Industrials,CHF
+TWSE,Taiwan,2330.TW,TSMC,Technology,TWD
+TWSE,Taiwan,2317.TW,Hon Hai Precision,Technology,TWD
+TWSE,Taiwan,2454.TW,MediaTek,Technology,TWD
+TWSE,Taiwan,2308.TW,Delta Electronics,Technology,TWD
+TWSE,Taiwan,2881.TW,Fubon Financial,Financial Services,TWD
+TWSE,Taiwan,2882.TW,Cathay Financial,Financial Services,TWD
+TWSE,Taiwan,2412.TW,Chunghwa Telecom,Communication Services,TWD
+TWSE,Taiwan,2303.TW,United Microelectronics,Technology,TWD
+TWSE,Taiwan,1301.TW,Formosa Plastics,Basic Materials,TWD
+TWSE,Taiwan,2603.TW,Evergreen Marine,Industrials,TWD
+TWSE,Taiwan,2891.TW,CTBC Financial,Financial Services,TWD
+TWSE,Taiwan,3711.TW,ASE Technology,Technology,TWD
+TWSE,Taiwan,1303.TW,Nan Ya Plastics,Basic Materials,TWD
+TWSE,Taiwan,2886.TW,Mega Financial,Financial Services,TWD
+BMV,Mexico,WALMEX.MX,Walmart de Mexico,Consumer Defensive,MXN
+BMV,Mexico,AMXB.MX,America Movil,Communication Services,MXN
+BMV,Mexico,GFNORTEO.MX,Banorte,Financial Services,MXN
+BMV,Mexico,FEMSAUBD.MX,FEMSA,Consumer Defensive,MXN
+BMV,Mexico,GMEXICOB.MX,Grupo Mexico,Basic Materials,MXN
+BMV,Mexico,CEMEXCPO.MX,Cemex,Basic Materials,MXN
+BMV,Mexico,BIMBOA.MX,Grupo Bimbo,Consumer Defensive,MXN
+BMV,Mexico,GAPB.MX,GAP Airports,Industrials,MXN
+BMV,Mexico,KOFUBL.MX,Coca-Cola FEMSA,Consumer Defensive,MXN
+BMV,Mexico,ASURB.MX,ASUR,Industrials,MXN
+BMV,Mexico,ORBIA.MX,Orbia,Basic Materials,MXN
+BMV,Mexico,ELEKTRA.MX,Grupo Elektra,Consumer Cyclical,MXN
+IDX,Indonesia,BBCA.JK,Bank Central Asia,Financial Services,IDR
+IDX,Indonesia,BBRI.JK,Bank Rakyat Indonesia,Financial Services,IDR
+IDX,Indonesia,BMRI.JK,Bank Mandiri,Financial Services,IDR
+IDX,Indonesia,BBNI.JK,Bank Negara Indonesia,Financial Services,IDR
+IDX,Indonesia,TLKM.JK,Telkom Indonesia,Communication Services,IDR
+IDX,Indonesia,ASII.JK,Astra International,Consumer Cyclical,IDR
+IDX,Indonesia,UNVR.JK,Unilever Indonesia,Consumer Defensive,IDR
+IDX,Indonesia,ICBP.JK,Indofood CBP,Consumer Defensive,IDR
+IDX,Indonesia,ADRO.JK,Alamtri Resources (Adaro),Energy,IDR
+IDX,Indonesia,AMMN.JK,Amman Mineral,Basic Materials,IDR
+IDX,Indonesia,BRPT.JK,Barito Pacific,Basic Materials,IDR
+IDX,Indonesia,CPIN.JK,Charoen Pokphand Indonesia,Consumer Defensive,IDR
+IDX,Indonesia,PGAS.JK,Perusahaan Gas Negara,Utilities,IDR
+IDX,Indonesia,KLBF.JK,Kalbe Farma,Healthcare,IDR
+SET,Thailand,PTT.BK,PTT,Energy,THB
+SET,Thailand,CPALL.BK,CP All,Consumer Defensive,THB
+SET,Thailand,AOT.BK,Airports of Thailand,Industrials,THB
+SET,Thailand,ADVANC.BK,Advanced Info Service,Communication Services,THB
+SET,Thailand,SCB.BK,SCB X,Financial Services,THB
+SET,Thailand,KBANK.BK,Kasikornbank,Financial Services,THB
+SET,Thailand,PTTEP.BK,PTT Exploration & Production,Energy,THB
+SET,Thailand,GULF.BK,Gulf Energy Development,Utilities,THB
+SET,Thailand,BDMS.BK,Bangkok Dusit Medical,Healthcare,THB
+SET,Thailand,SCC.BK,Siam Cement,Basic Materials,THB
+SET,Thailand,CPN.BK,Central Pattana,Real Estate,THB
+SET,Thailand,DELTA.BK,Delta Electronics Thailand,Technology,THB
+SET,Thailand,BBL.BK,Bangkok Bank,Financial Services,THB
+SET,Thailand,INTUCH.BK,Intouch Holdings,Communication Services,THB
+GPW,Poland,PKN.WA,Orlen,Energy,PLN
+GPW,Poland,PKO.WA,PKO Bank Polski,Financial Services,PLN
+GPW,Poland,PZU.WA,PZU,Financial Services,PLN
+GPW,Poland,PEO.WA,Bank Pekao,Financial Services,PLN
+GPW,Poland,KGH.WA,KGHM,Basic Materials,PLN
+GPW,Poland,DNP.WA,Dino Polska,Consumer Defensive,PLN
+GPW,Poland,LPP.WA,LPP,Consumer Cyclical,PLN
+GPW,Poland,ALE.WA,Allegro,Consumer Cyclical,PLN
+GPW,Poland,CDR.WA,CD Projekt,Communication Services,PLN
+GPW,Poland,SPL.WA,Santander Bank Polska,Financial Services,PLN
+GPW,Poland,MBK.WA,mBank,Financial Services,PLN
+GPW,Poland,PGE.WA,PGE,Utilities,PLN
+GPW,Poland,OPL.WA,Orange Polska,Communication Services,PLN
+TASE,Israel,TEVA.TA,Teva Pharmaceutical,Healthcare,ILA
+TASE,Israel,LUMI.TA,Bank Leumi,Financial Services,ILA
+TASE,Israel,POLI.TA,Bank Hapoalim,Financial Services,ILA
+TASE,Israel,NICE.TA,NICE,Technology,ILA
+TASE,Israel,ICL.TA,ICL Group,Basic Materials,ILA
+TASE,Israel,DSCT.TA,Israel Discount Bank,Financial Services,ILA
+TASE,Israel,MZTF.TA,Mizrahi Tefahot,Financial Services,ILA
+TASE,Israel,ESLT.TA,Elbit Systems,Industrials,ILA
+TASE,Israel,AZRG.TA,Azrieli Group,Real Estate,ILA
+TASE,Israel,BEZQ.TA,Bezeq,Communication Services,ILA
+TASE,Israel,ENLT.TA,Enlight Renewable Energy,Utilities,ILA
+TASE,Israel,NVMI.TA,Nova,Technology,ILA
+TASE,Israel,FIBI.TA,First International Bank,Financial Services,ILA
+KUWAIT,Kuwait,NBK.KW,National Bank of Kuwait,Financial Services,KWD
+KUWAIT,Kuwait,KFH.KW,Kuwait Finance House,Financial Services,KWD
+KUWAIT,Kuwait,ZAIN.KW,Zain,Communication Services,KWD
+KUWAIT,Kuwait,BOUBYAN.KW,Boubyan Bank,Financial Services,KWD
+KUWAIT,Kuwait,MABANEE.KW,Mabanee,Real Estate,KWD
+QSE,Qatar,QNBK.QA,Qatar National Bank,Financial Services,QAR
+QSE,Qatar,IQCD.QA,Industries Qatar,Basic Materials,QAR
+QSE,Qatar,QIBK.QA,Qatar Islamic Bank,Financial Services,QAR
+QSE,Qatar,MARK.QA,Masraf Al Rayan,Financial Services,QAR
+QSE,Qatar,ORDS.QA,Ooredoo,Communication Services,QAR
+QSE,Qatar,MPHC.QA,Mesaieed Petrochemical,Basic Materials,QAR
+QSE,Qatar,QGTS.QA,Nakilat,Industrials,QAR
+QSE,Qatar,CBQK.QA,Commercial Bank of Qatar,Financial Services,QAR
+SANTIAGO,Chile,SQM-B.SN,SQM,Basic Materials,CLP
+SANTIAGO,Chile,FALABELLA.SN,Falabella,Consumer Cyclical,CLP
+SANTIAGO,Chile,COPEC.SN,Empresas Copec,Energy,CLP
+SANTIAGO,Chile,BSANTANDER.SN,Banco Santander Chile,Financial Services,CLP
+SANTIAGO,Chile,CENCOSUD.SN,Cencosud,Consumer Defensive,CLP
+SANTIAGO,Chile,ENELAM.SN,Enel Americas,Utilities,CLP
+SANTIAGO,Chile,CMPC.SN,Empresas CMPC,Basic Materials,CLP
+SANTIAGO,Chile,BCI.SN,Banco de Credito e Inversiones,Financial Services,CLP
+SANTIAGO,Chile,CHILE.SN,Banco de Chile,Financial Services,CLP
+SANTIAGO,Chile,COLBUN.SN,Colbun,Utilities,CLP
+SANTIAGO,Chile,CCU.SN,CCU,Consumer Defensive,CLP
+SANTIAGO,Chile,ENELCHILE.SN,Enel Chile,Utilities,CLP
+BVC,Colombia,ECOPETROL.CL,Ecopetrol,Energy,COP
+BVC,Colombia,PFBCOLOM.CL,Bancolombia (pref),Financial Services,COP
+BVC,Colombia,ISA.CL,ISA,Utilities,COP
+BVC,Colombia,GRUPOSURA.CL,Grupo Sura,Financial Services,COP
+BVC,Colombia,GEB.CL,Grupo Energia Bogota,Utilities,COP
+BVC,Colombia,NUTRESA.CL,Grupo Nutresa,Consumer Defensive,COP
+BVC,Colombia,CELSIA.CL,Celsia,Utilities,COP
+BVC,Colombia,CEMARGOS.CL,Cementos Argos,Basic Materials,COP
+PSE,Philippines,SM.PS,SM Investments,Consumer Cyclical,PHP
+PSE,Philippines,BDO.PS,BDO Unibank,Financial Services,PHP
+PSE,Philippines,ALI.PS,Ayala Land,Real Estate,PHP
+PSE,Philippines,AC.PS,Ayala Corp,Industrials,PHP
+PSE,Philippines,TEL.PS,PLDT,Communication Services,PHP
+PSE,Philippines,JFC.PS,Jollibee Foods,Consumer Cyclical,PHP
+PSE,Philippines,BPI.PS,Bank of the Philippine Islands,Financial Services,PHP
+PSE,Philippines,MBT.PS,Metropolitan Bank & Trust,Financial Services,PHP
+PSE,Philippines,SMPH.PS,SM Prime Holdings,Real Estate,PHP
+PSE,Philippines,URC.PS,Universal Robina,Consumer Defensive,PHP
+PSE,Philippines,ICT.PS,International Container Terminal,Industrials,PHP
+PSE,Philippines,AEV.PS,Aboitiz Equity Ventures,Industrials,PHP
+PSE,Philippines,GLO.PS,Globe Telecom,Communication Services,PHP
+EGX,Egypt,COMI.CA,Commercial International Bank,Financial Services,EGP
+EGX,Egypt,TMGH.CA,Talaat Moustafa Group,Real Estate,EGP
+EGX,Egypt,EAST.CA,Eastern Company,Consumer Defensive,EGP
+EGX,Egypt,HRHO.CA,EFG Holding,Financial Services,EGP
+EGX,Egypt,SWDY.CA,Elsewedy Electric,Industrials,EGP
+EGX,Egypt,ABUK.CA,Abou Kir Fertilizers,Basic Materials,EGP
+EGX,Egypt,ETEL.CA,Telecom Egypt,Communication Services,EGP
+EGX,Egypt,ORAS.CA,Orascom Construction,Industrials,EGP
+ATHEX,Greece,OPAP.AT,OPAP,Consumer Cyclical,EUR
+ATHEX,Greece,ALPHA.AT,Alpha Bank,Financial Services,EUR
+ATHEX,Greece,ETE.AT,National Bank of Greece,Financial Services,EUR
+ATHEX,Greece,EUROB.AT,Eurobank,Financial Services,EUR
+ATHEX,Greece,TPEIR.AT,Piraeus Bank,Financial Services,EUR
+ATHEX,Greece,PPC.AT,Public Power Corp,Utilities,EUR
+ATHEX,Greece,MYTIL.AT,Metlen Energy & Metals,Industrials,EUR
+ATHEX,Greece,HTO.AT,Hellenic Telecom (OTE),Communication Services,EUR
+ATHEX,Greece,TITC.AT,Titan Cement,Basic Materials,EUR
+ATHEX,Greece,MOH.AT,Motor Oil Hellas,Energy,EUR
+ATHEX,Greece,GEKTERNA.AT,GEK Terna,Industrials,EUR
+ATHEX,Greece,BELA.AT,Jumbo,Consumer Cyclical,EUR
+ATHEX,Greece,EXAE.AT,Athens Exchange Group,Financial Services,EUR
+VIENNA,Austria,EBS.VI,Erste Group,Financial Services,EUR
+VIENNA,Austria,OMV.VI,OMV,Energy,EUR
+VIENNA,Austria,VER.VI,Verbund,Utilities,EUR
+VIENNA,Austria,VOE.VI,voestalpine,Basic Materials,EUR
+VIENNA,Austria,RBI.VI,Raiffeisen Bank International,Financial Services,EUR
+VIENNA,Austria,ANDR.VI,Andritz,Industrials,EUR
+VIENNA,Austria,WIE.VI,Wienerberger,Basic Materials,EUR
+VIENNA,Austria,BG.VI,BAWAG Group,Financial Services,EUR
+VIENNA,Austria,UQA.VI,UNIQA,Financial Services,EUR
+VIENNA,Austria,POST.VI,Austrian Post,Industrials,EUR
+BME,Spain,IBE.MC,Iberdrola,Utilities,EUR
+BME,Spain,SAN.MC,Banco Santander,Financial Services,EUR
+BME,Spain,BBVA.MC,BBVA,Financial Services,EUR
+BME,Spain,ITX.MC,Inditex,Consumer Cyclical,EUR
+BME,Spain,TEF.MC,Telefonica,Communication Services,EUR
+BME,Spain,REP.MC,Repsol,Energy,EUR
+BME,Spain,AMS.MC,Amadeus IT,Technology,EUR
+BME,Spain,CABK.MC,CaixaBank,Financial Services,EUR
+BME,Spain,FER.MC,Ferrovial,Industrials,EUR
+BME,Spain,ELE.MC,Endesa,Utilities,EUR
+BME,Spain,ENG.MC,Enagas,Utilities,EUR
+BME,Spain,IAG.MC,IAG,Industrials,EUR
+BME,Spain,GRF.MC,Grifols,Healthcare,EUR
+BME,Spain,ACS.MC,ACS,Industrials,EUR
+BME,Spain,AENA.MC,Aena,Industrials,EUR

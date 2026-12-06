@@ -13,6 +13,7 @@ env/
 
 # Data & outputs
 *.csv
+!data/universes/*.csv
 *.pkl
 *.h5
 *.pt
@@ -33,3 +34,6 @@ Thumbs.db
 .ruff_cache/
 bandit_report.json
 pip-audit.json
+
+# Runtime caches
+.cache/

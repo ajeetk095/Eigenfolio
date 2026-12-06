@@ -133,3 +133,9 @@ DISCLAIMER = (
 )
 
 DATA_SOURCE_LABEL = 'Yahoo Finance (yfinance) — delayed / end-of-day data, not tick-by-tick real-time.'
+
+# ------------------------------------------------------------- application --
+APP_NAME = 'Eigenfolio'
+APP_TAGLINE = 'Quant Portfolio Intelligence'
+APP_VALUE_PROP = ('Understand markets. Optimize portfolios. Manage risk — with '
+                  'machine-learning-enhanced portfolio construction on live market data.')

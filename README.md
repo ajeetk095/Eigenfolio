@@ -29,24 +29,37 @@ report references and are never mixed with freshly computed values.
 
 ## Features
 
-- **9 professional pages** — Home intelligence, Live Market Dashboard, Portfolio
-  Optimization Lab, Denoising & Clustering, Backtesting & Performance, Risk Analytics,
-  Investment Insights, Methodology, About the Developer.
-- **Two separated data environments** — Environment A (academic GWP3 validation,
-  fixed windows) and Environment B (live monitoring with the latest available data).
-- **Live data integration** — Yahoo Finance via `yfinance`, adjusted prices, TTL
-  caching, freshness timestamps, source attribution, clean error states.
-  Data is delayed/end-of-day and is never described as real-time.
-- **Dynamic recommendations engine** — every recommendation is generated from actual
-  computed outputs (weights, HHI, risk contributions, cluster sizes, α*) with
-  investor / retail / company audience views. Nothing hardcoded.
-- **Plain-language explanations** — every metric has definition, why-it-matters,
-  how-to-read, limitations; full glossary; tooltips everywhere.
-- **Tested financials** — pytest suite covering constraint validation, Sharpe/MDD
-  hand-checks, LW shrinkage algebra, K-Medoids behaviour, backtest leakage checks.
-- **Security review** — see [SECURITY.md](SECURITY.md).
+- **Live Simulation (new)** — pick a market (NASDAQ top 100, NSE top 100 / NIFTY 100, or both),
+  a time range (1 month to 5 years, year-to-date or custom dates), a universe (top-N, sectors,
+  exclusions) and a strategy (equal weight, inverse volatility, minimum variance, maximum Sharpe,
+  K-Medoids cluster risk parity, momentum). The walk-forward engine rebalances on a schedule with
+  no look-ahead, charges transaction costs, and reports performance vs a benchmark, drawdowns,
+  allocation, turnover, a Monte Carlo projection and a ZIP export. A live quote board shows
+  gainers/decliners with optional auto-refresh.
+- **Navigation-only sidebar** — pages are grouped (Overview, Simulation, Portfolio, Analytics,
+  Reports, More); every filter lives on the page it affects.
+- **Overview dashboard** — hero, key numbers, feature shortcuts, recent activity, insights.
+- **Research pages** — Market Dashboard, Portfolio Optimization, Denoising & Clustering,
+  Backtesting, Risk Analytics, Investment Insights, Methodology.
+- **Design system** — one token stylesheet (`src/ui/theme.py`), colour-blind-safe chart palette,
+  keyboard focus styles, skip link, reduced-motion support, data-table alternatives for charts.
+- **Honest data handling** — Yahoo Finance via `yfinance` (delayed, not tick data), chunked and
+  failure-tolerant downloads, freshness timestamps; nothing is invented when the provider fails.
+- **Tests** — pytest covering financial maths, the simulation engine (constraints, no look-ahead,
+  costs), universes, validation and AppTest smoke tests of the pages (offline, synthetic data).
+
+### Important caveats
+
+- The universe lists in `data/universes/` are **snapshots** (see `meta.json` for date and sources).
+  Index membership changes; refresh the CSVs when needed (`scripts/update_universes.py`).
+- Simulations apply **today's constituents to the past** (survivorship bias) and flatter results.
+- "Both markets" mixes USD and INR prices without FX conversion; treat it as exploratory.
+- Default risk-free rates (US 4.0%, India 6.5%) are editable assumptions.
+- Educational tool, not investment advice.
 
 ## Technology stack
+
+Developed and tested with Streamlit 1.68 and Python 3.13 (requirements floor: Streamlit 1.50).
 
 Python 3.10–3.12 · Streamlit · pandas/numpy/scipy · scikit-learn (LedoitWolf)
 · PyPortfolioOpt (EfficientFrontier) · yfinance · Plotly · pytest
@@ -54,41 +67,22 @@ Python 3.10–3.12 · Streamlit · pandas/numpy/scipy · scikit-learn (LedoitWol
 ## Repository structure
 
 ```text
-GWP3-Quant-Portfolio-Intelligence/
-├── app.py                      # Page 0 — Home / Investment Intelligence
-├── requirements.txt            # pinned dependencies
-├── README.md · LICENSE · SECURITY.md · .gitignore · .env.example
-├── .streamlit/config.toml      # theme, XSRF, upload limits
-├── pages/
-│   ├── 1_Live_Market_Dashboard.py
-│   ├── 2_Portfolio_Optimization.py
-│   ├── 3_Denoising_Clustering.py
-│   ├── 4_Backtesting_Performance.py
-│   ├── 5_Risk_Analytics.py
-│   ├── 6_Investment_Insights.py
-│   ├── 7_Methodology_Report.py
-│   └── 8_About_Developer.py
-├── src/
-│   ├── config.py               # all model parameters (from the GWP3 notebook)
-│   ├── data_loader.py          # yfinance retrieval + TTL cache
-│   ├── data_validation.py      # cleaning, returns, integrity checks
-│   ├── optimization.py         # max-Sharpe MVO, frontier, combination portfolio
-│   ├── denoising.py            # Ledoit-Wolf shrinkage + diagnostics
-│   ├── clustering.py           # K-Medoids + risk parity
-│   ├── backtesting.py          # rolling walk-forward (W=126, S=21)
-│   ├── risk_metrics.py         # the 7 GWP3 metrics, VaR/ES, risk contributions
-│   ├── forecasting.py          # clearly-labelled estimates (no fake predictions)
-│   ├── recommendations.py      # dynamic insights engine
-│   ├── visualizations.py       # Plotly chart library
-│   ├── security.py             # input validation, safe errors
-│   └── ui_utils.py             # Streamlit helpers, glossary
-├── tests/test_all.py           # financial correctness tests
-├── notebooks/                  # original GWP3 notebook (submission package)
-├── reports/
-│   ├── DEPLOYMENT_GUIDE.md     # beginner-friendly GitHub + Streamlit Cloud guide
-│   └── USER_GUIDE.md           # visitor guide
-└── assets/images/
+app.py                  # entrypoint: theme, st.navigation, header, footer
+views/                  # one script per page (home, live_simulation, ...)
+src/
+  config.py             # model parameters
+  security.py           # input validation, safe errors
+  data/                 # loader (yfinance), validation, universe (NASDAQ / NSE lists)
+  models/               # optimisation, denoising, clustering, backtesting, risk, pipeline
+  simulation/           # config models, strategies, engine, validation, ranges, Monte Carlo, service
+  ui/                   # theme, layout (header/footer), navigation, components, charts, state
+data/universes/         # nasdaq_top100.csv, nse_top100.csv, meta.json
+scripts/                # update_universes.py
+tests/                  # financial, simulation and app smoke tests
+assets/ notebooks/ reports/ research/
 ```
+
+Adding a page: create `views/<name>.py` and add one `PageSpec` in `src/ui/navigation.py`.
 
 ## Quick start (local)
 
@@ -116,28 +110,69 @@ Jan 2024 → Jul 2025 daily data for 12 tickers, ~5–20 s) and is then cached.
 
 ## Configuration
 
-- No API keys required. Optional future keys go in `.env` (copy `.env.example`) —
-  never commit it.
+- **No API key is required** — prices, FX and company lists come from Yahoo Finance.
+- Optional keys go in Streamlit secrets (`.streamlit/secrets.toml` locally, *App settings → Secrets*
+  on Streamlit Cloud); copy `.streamlit/secrets.toml.example`. Never commit real keys. Only *whether*
+  a key is configured is ever shown (Settings → Data providers), with a **Test** button per provider.
 - Theme/XSRF settings: `.streamlit/config.toml`.
-- All model parameters live in `src/config.py`; the academic values must not be
-  changed if you need to reproduce the GWP3 results.
+- All model parameters live in `src/config.py`; the academic values must not be changed if you need
+  to reproduce the GWP3 results.
 
-## Data sources
+## Data modes (every page)
 
-| Source | Use | Freshness |
-|---|---|---|
-| Yahoo Finance (yfinance) | daily adjusted prices, latest quotes | delayed / end-of-day |
-| Model estimates | expected returns, covariance | computed on refresh (TTL cache 1 h) |
+| Mode | What it shows |
+|---|---|
+| **Tested** (default) | Reproducible reference run: fixed assignment windows, bundled company snapshots, a simulation window ending 31 Jul 2025. If the provider is down the published (static, labelled) figures are shown. |
+| **Live** | Same methods on the latest data: latest 373-day train / 21-day test windows, live company lists, window ending today. |
+| **Both** | Tested and live side by side (comparison table + a View switch). |
+| **Demo** (Live Simulation toggle) | Offline synthetic data, always labelled “not market prices”. |
 
-No market observation is ever fabricated: if a source fails, the app shows a
-clear error instead of stale or invented numbers.
+Each page has a toolbar: **Refresh** (re-render from cache), **Sync** (bypass caches), **Reset**
+(controls to initial values), **Clear** (remove results), **Defaults** (apply Settings defaults) — enabled
+where they make sense. Celebrations (balloons) can be switched on in Settings.
+
+## Live Simulation: 48 exchanges / venues
+
+Pick **region → country → market → sector → company** and a time range; the engine converts every
+price series to one **base currency** at daily FX rates (sub-unit quotes such as London pence are scaled),
+then runs the walk-forward simulation (no look-ahead, costs on traded notional) with a benchmark converted
+the same way. After a run, Home, Risk Analytics and Insights show the latest result.
+
+Coverage is **honest, not uniform**:
+
+- *Full / partial* — equity listings via Yahoo's exchange screener (all companies, paged), cached 24 h.
+  Fallback chain: live → cache → stale cache → bundled reference snapshot.
+- *No free source* (ADX, DFM, BVL, HOSE, NGX, Casablanca, KASE, MCX, DCE, ZCE, SHFE/INE) — use
+  **Custom prices** (CSV upload) in the Simulation tab.
+- Futures (CME, ICE) are bundled as continuous-contract proxies from Yahoo.
+- The bundled universes are **snapshots** — verify before relying on them (`scripts/update_universes.py`).
+- At most **300 instruments** per run.
+
+## Data sources & API keys
+
+| Source | Key? | Use | Limits (free tier — verify on your dashboard) |
+|---|---|---|---|
+| Yahoo Finance (yfinance) | none | prices, FX, quotes, company lists | unofficial, delayed, may rate-limit |
+| FRED | `FRED_API_KEY` | risk-free rates, FX fallback | generous |
+| EIA | `EIA_API_KEY` | WTI / Brent spot (macro panel) | generous |
+| OilPriceAPI | `OILPRICEAPI_API_KEY` | latest oil/gas (macro panel) | ≈50 requests/day |
+| Polygon | `POLYGON_API_KEY` | US gap-fill (≤8 symbols per run) | ≈5 requests/minute |
+| FMP | `FMP_API_KEY` | US gap-fill (≤8 symbols per run) | no bulk/list endpoints on free |
+| Alpha Vantage | `ALPHAVANTAGE_API_KEY` | US gap-fill (≤8 symbols per run) | ≈25 requests/day |
+| Twelve Data (optional) | `TWELVEDATA_API_KEY` | *recommended extra free key* for broader non-US gap-filling; not wired yet | 800 requests/day, 8/min |
+
+The keyed providers cannot supply whole universes on free plans; they are context sources and tiny gap-fillers.
+Endpoint shapes for EIA, Polygon, FMP and OilPriceAPI were written from documentation and have only been
+tested against mocks — use Settings → **Test** after adding a key.
+
+No market observation is ever fabricated: if a source fails, the app says so and shows nothing invented.
 
 ## Testing
 
 ```bash
-python -m pytest tests/ -v        # constraints, metrics, shrinkage, clustering, leakage
+python -m pytest tests/ -v        # financial maths, simulation engine, every page (offline, synthetic data)
 pip-audit -r requirements.txt     # dependency vulnerabilities
-bandit -r src/ app.py pages/      # static security scan
+bandit -r src/ app.py views/      # static security scan
 ```
 
 ## Deployment

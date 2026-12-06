@@ -10,13 +10,15 @@ from __future__ import annotations
 import re
 from datetime import date
 
-from .config import TEST_END, TEST_START, TRAIN_END, TRAIN_START
+# Strict ticker allow-list: uppercase letters, digits, dot, dash or ampersand
+# (NSE symbols such as M&M.NS), with an optional leading caret for index symbols
+# such as ^NDX; 1-20 chars.
+_TICKER_RE = re.compile(r'^\^?[A-Z0-9.&=\-]{1,24}$')
 
-# Strict ticker allow-list: uppercase letters, digits, dot or dash, 1-10 chars.
-_TICKER_RE = re.compile(r'^[A-Z0-9.\-]{1,10}$')
+MAX_TICKERS = 400   # simulation cap is 300 stocks + benchmark + FX pairs
 
 # Known-good date range boundaries for this application.
-_MIN_DATE = date(2020, 1, 1)
+_MIN_DATE = date(2000, 1, 1)
 _MAX_DATE = date(2035, 12, 31)
 
 
@@ -26,7 +28,7 @@ class InputValidationError(ValueError):
 
 def validate_tickers(tickers: list[str]) -> list[str]:
     """Return the subset of tickers that pass the strict pattern."""
-    if not isinstance(tickers, list) or not tickers or len(tickers) > 50:
+    if not isinstance(tickers, list) or not tickers or len(tickers) > MAX_TICKERS:
         raise InputValidationError('Invalid ticker selection.')
     cleaned = []
     for t in tickers:
