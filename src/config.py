@@ -102,7 +102,7 @@ REPORT_DIAGNOSTICS = {
 DEVELOPER = {
     'headline': 'Bridging code & capital.',
     'intro': ('Quantitative finance specialist with an M.Sc. in Financial '
-              'Engineering , M.Tech. in Computer Science & Engineering , and a B.Tech in IT. I turn complex data into alpha '
+              'Engineering and a B.Tech in IT. I turn complex data into alpha '
               'using Python, C++, SQL, and machine learning — from Markowitz '
               'Mean-Variance Optimization and Black-Litterman to Monte Carlo '
               'simulation and deep learning.'),
@@ -133,9 +133,3 @@ DISCLAIMER = (
 )
 
 DATA_SOURCE_LABEL = 'Yahoo Finance (yfinance) — delayed / end-of-day data, not tick-by-tick real-time.'
-
-# ------------------------------------------------------------- application --
-APP_NAME = 'Eigenfolio'
-APP_TAGLINE = 'Quant Portfolio Intelligence'
-APP_VALUE_PROP = ('Understand markets. Optimize portfolios. Manage risk — with '
-                  'machine-learning-enhanced portfolio construction on live market data.')
