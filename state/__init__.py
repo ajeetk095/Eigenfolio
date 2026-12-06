@@ -1,1 +1,0 @@
-"""State store package for the redesigned live simulation."""

@@ -23,7 +23,7 @@ Verified against the official Streamlit Community Cloud flow (2026):
 **Easiest way (web upload):**
 1. On the new empty repo page, click **uploading an existing file**.
 2. Drag the **contents** of this folder (all files and folders — keep the
-   folder structure: `src/`, `views/`, `.streamlit/`, `tests/`, `reports/`).
+   folder structure: `src/`, `pages/`, `.streamlit/`, `tests/`, `reports/`).
    Tip: file managers show hidden folders like `.streamlit` after
    Ctrl+H (Windows/Linux) or Cmd+Shift+. (macOS).
 3. Commit message: `Initial GWP3 deployment` → **Commit changes**.
@@ -40,7 +40,7 @@ git push -u origin main
 ```
 
 ### A4. Files that MUST be included
-`app.py`, `requirements.txt`, the entire `src/` folder, the entire `views/`
+`app.py`, `requirements.txt`, the entire `src/` folder, the entire `pages/`
 folder, `.streamlit/config.toml`, `tests/`, `reports/`, `README.md`.
 
 ### A5. Files that must NEVER be uploaded
@@ -48,7 +48,7 @@ folder, `.streamlit/config.toml`, `tests/`, `reports/`, `README.md`.
 - `__pycache__/` folders, `.venv/`, `*.csv` caches (already blocked by `.gitignore`)
 
 ### A6. Verify
-On the repo page confirm you can open `src/config.py`, `views/about.py`
+On the repo page confirm you can open `src/config.py`, `pages/8_About_Developer.py`
 and `.streamlit/config.toml`. Update anytime with **Add file → Upload files** or
 `git add . && git commit -m "update" && git push`.
 
@@ -98,7 +98,7 @@ automatically in ~1 minute.
 
 ## Part C — Pre-deployment checklist
 
-- [ ] All folders visible on GitHub (`src/`, `views/`, `.streamlit/`)
+- [ ] All folders visible on GitHub (`src/`, `pages/`, `.streamlit/`)
 - [ ] `requirements.txt` in the repo root
 - [ ] No `.env` / secrets committed
 - [ ] `python -m pytest tests/ -v` passed locally

@@ -48,8 +48,8 @@ findings.
 ```bash
 pip install pip-audit bandit ruff pytest
 pip-audit -r requirements.txt
-bandit -r src/ app.py views/
-ruff check src/ app.py views/
+bandit -r src/ app.py pages/
+ruff check src/ app.py pages/
 python -m pytest tests/ -v
 ```
 

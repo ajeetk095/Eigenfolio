@@ -1,21 +1,13 @@
-# Runtime dependencies — floors chosen for Python 3.14 wheels; upper bounds avoid
-# unreviewed major-version API changes. Let pip resolve current compatible releases.
-
-# Core scientific stack
-numpy>=2.3,<3
-pandas>=2.3,<4
-scipy>=1.16,<2
-scikit-learn>=1.7,<2
+# Core scientific stack (pinned, tested together on Python 3.10–3.12)
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.11.4
+scikit-learn==1.4.2
 
 # App framework & visualization
-streamlit>=1.50,<2
-plotly>=6.3,<7
+streamlit==1.35.0
+plotly==5.22.0
 
-# Financial data & portfolio optimization
-# CVXPY 1.9+ provides Python 3.14 wheels; PyPortfolioOpt uses it for EfficientFrontier.
-cvxpy>=1.9,<2
-PyPortfolioOpt>=1.5.5,<2
-yfinance>=0.2.66,<1
-
-# The repository's test suite uses pytest; keep it installable in the same environment.
-pytest>=8.4,<10
+# Financial data & optimization
+yfinance==0.2.54
+PyPortfolioOpt==1.5.5
