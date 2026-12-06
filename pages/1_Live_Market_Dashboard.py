@@ -1,6 +1,7 @@
 """Page 1 — Live Market Dashboard (Environment B: live monitoring)."""
 from __future__ import annotations
 
+import pandas as pd
 import streamlit as st
 
 from src import config
@@ -20,13 +21,17 @@ refresh = refresh_button()
 
 try:
     quotes_payload = fetch_latest_quotes(config.TICKERS, force_refresh=refresh)
-    q = quotes_payload['quotes'].set_index('Ticker').loc[config.TICKERS].reset_index()
+    q = quotes_payload['quotes'].set_index('Ticker').reindex(config.TICKERS).rename_axis('Ticker').reset_index()
     hist = fetch_price_history(config.TICKERS,
                                config.TRAIN_START, config.TEST_END,
                                force_refresh=refresh)
     prices = hist['prices'].reindex(columns=config.TICKERS).ffill().dropna()
 except Exception as exc:                       # noqa: BLE001
     st.error(f'Market data unavailable: {exc}')
+    st.stop()
+
+if prices.empty:
+    st.error('Historical market data is empty for the selected date range. Please refresh and try again.')
     st.stop()
 
 data_freshness_bar({**hist, 'validation': {'first_date': str(prices.index[0].date()),
@@ -60,12 +65,16 @@ if not sel:
     st.stop()
 
 view = prices.loc[(prices.index >= str(rng[0])) & (prices.index <= str(rng[1])), sel]
+if view.empty:
+    st.info('No price observations are available in the selected date range.')
+    st.stop()
 st.plotly_chart(viz.price_chart(view, sel), use_container_width=True)
 
 rets = compute_returns(view)['log']
 c1, c2 = st.columns(2)
 with c1:
-    st.metric('Assets up on latest day', f"{int((q.set_index('Ticker').loc[sel, 'Change %'] > 0).sum())} / {len(sel)}")
+    latest_changes = q.set_index('Ticker').reindex(sel)['Change %']
+    st.metric('Assets up on latest day', f"{int((latest_changes > 0).sum())} / {len(sel)}")
 with c2:
     ann_vol = rets.std() * (252 ** 0.5)
     st.write('**Annualised volatility (selected window)**')
@@ -92,3 +101,4 @@ st.dataframe(trend.style.format({
     use_container_width=True)
 
 disclaimer_box()
+
