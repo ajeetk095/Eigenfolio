@@ -14,6 +14,6 @@ plotly>=6.3,<7
 # Financial data & portfolio optimization
 # CVXPY 1.9+ provides Python 3.14 wheels; PyPortfolioOpt uses it for EfficientFrontier.
 cvxpy>=1.9,<2
-PyPortfolioOpt>=1.5.5,<2
+PyPortfolioOpt>=1.6.0,<2
 yfinance>=0.2.66,<1
 requests>=2.32,<3
