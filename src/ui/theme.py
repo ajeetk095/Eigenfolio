@@ -118,6 +118,29 @@ h4 {{ font-size:1.05rem; font-weight:650; }}
 [data-testid="stMetricValue"] {{ font-weight:750; color:var(--ef-ink); }}
 [data-testid="stDataFrame"] {{ border-radius:var(--ef-r-sm); }}
 
+/* ---- polish layer (CSS only: no content or behaviour changes) ---- */
+[data-testid="stTabs"] [role="tablist"] {{ gap:var(--ef-s-xs); border-bottom:1px solid var(--ef-border); }}
+[data-testid="stTabs"] [role="tab"] {{ font-weight:650; padding:10px 14px; border-radius:var(--ef-r-sm) var(--ef-r-sm) 0 0; }}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {{ color:var(--ef-brand); background:var(--ef-alt); }}
+[data-testid="stTabs"] [role="tab"]:hover {{ background:var(--ef-alt); }}
+[data-testid="stMetric"] {{ padding:2px 2px; }}
+[data-testid="stMetric"][class*="border"], div:has(> [data-testid="stMetric"]) {{ transition:box-shadow .15s; }}
+[data-testid="stExpander"] details {{ border-radius:var(--ef-r-md); border-color:var(--ef-border); background:var(--ef-surface); }}
+[data-testid="stExpander"] summary {{ font-weight:650; }}
+[data-testid="stDataFrame"], [data-testid="stTable"] {{ border:1px solid var(--ef-border); border-radius:var(--ef-r-sm); overflow:hidden; }}
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="textarea"], [data-testid="stDateInput"] > div {{ border-radius:var(--ef-r-sm) !important; }}
+[data-testid="stSegmentedControl"] button[aria-checked="true"], [data-testid="stSegmentedControl"] [aria-pressed="true"] {{ font-weight:700; }}
+[data-testid="stProgress"] > div > div > div {{ background:linear-gradient(90deg,var(--ef-brand),var(--ef-accent)); }}
+[data-testid="stSidebar"] [data-testid="stSidebarNav"] a, [data-testid="stSidebarNavLink"] {{ border-radius:var(--ef-r-sm); transition:background .12s; }}
+[data-testid="stSidebarNavLink"]:hover {{ background:rgba(27,73,101,.10); }}
+[data-testid="stAlert"] {{ border-radius:var(--ef-r-md); }}
+.stButton > button:hover, .stDownloadButton > button:hover {{ box-shadow:var(--ef-shadow-md); transform:translateY(-1px); }}
+.stButton > button, .stDownloadButton > button {{ transition:box-shadow .12s, transform .12s, background .12s; }}
+.stButton > button:active {{ transform:none; }}
+[data-testid="stCaptionContainer"] {{ line-height:1.45; }}
+.st-key-sim_runbar {{ background:linear-gradient(180deg,#fff,var(--ef-alt)); box-shadow:var(--ef-shadow-sm); }}
+h2 a, h3 a {{ display:none; }}
+
 /* ---- header ---- */
 .ef-brand {{ display:flex; align-items:center; gap:12px; min-height:44px; }}
 .ef-brand img, .ef-brand svg {{ width:40px; height:40px; flex:none; }}

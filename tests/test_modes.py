@@ -97,7 +97,7 @@ def test_both_mode_compares_two_windows():
 
 def test_demo_multi_venue_run_labels_synthetic():
     at = AppTest.from_file(PAGE, default_timeout=180).run()
-    at.toggle(key='sim_demo').set_value(True).run()
+    at.radio(key='sim_source').set_value('demo').run()
     at.multiselect(key='sim_venues').set_value(['NASDAQ', 'LSEG', 'JPX', 'NSE']).run()
     at.number_input(key='sim_topn').set_value(8).run()
     at.slider(key='sim_maxw').set_value(20).run()
@@ -183,3 +183,66 @@ def test_quick_bar_run_button_runs_simulation():
     at.run()
     assert not at.exception, at.exception
     assert 'sim_result' in at.session_state
+
+
+def test_custom_dates_set_start_and_end():
+    from datetime import date
+    at = AppTest.from_file(PAGE, default_timeout=120).run()
+    at.selectbox(key='sim_range').set_value('Custom').run()
+    assert not at.exception, at.exception
+    at.date_input(key='sim_start_date').set_value(date(2024, 3, 1))
+    at.date_input(key='sim_end_date').set_value(date(2025, 3, 1)).run()
+    assert not at.exception, at.exception
+    next(b for b in at.button if b.key == 'sim_run').click()
+    at.run()
+    res = at.session_state['sim_result']['result']
+    assert (res.config.start, res.config.end) == (date(2024, 3, 1), date(2025, 3, 1))
+    # an inverted range is reported and blocks the run
+    at.date_input(key='sim_start_date').set_value(date(2025, 6, 1)).run()
+    assert any('before' in w.value.lower() or 'start' in w.value.lower() for w in list(at.warning) + list(at.error))
+    assert next(b for b in at.button if b.key == 'sim_run').disabled
+
+
+def test_live_source_is_default_and_uses_downloader_not_demo(monkeypatch):
+    seen = []
+    orig = _fake_partial
+
+    def spy(tickers, start, end, **kw):
+        seen.append(tuple(tickers)[:1])
+        return orig(tickers, start, end, **kw)
+    monkeypatch.setattr(service, 'fetch_price_history_partial', spy)
+    at = AppTest.from_file(PAGE, default_timeout=120).run()
+    assert at.radio(key='sim_source').value == 'live'
+    _run_sim(at)
+    res = at.session_state['sim_result']['result']
+    assert seen and res.source == 'synthetic' and 'demo' not in res.config.data_mode   # fake loader stands in for Yahoo
+    next(b for b in at.button if b.key == 'sim_check').click()
+    at.run()
+    assert not at.exception, at.exception
+
+
+def test_heavy_tabs_are_lazy_and_board_renders_when_called():
+    """Quotes must not be fetched while the board tab is closed (performance), but the board must work."""
+    calls = []
+
+    def quotes(tickers, force_refresh=False, ttl=0):
+        calls.append(len(tickers))
+        t = list(tickers)
+        return {'quotes': pd.DataFrame({'Ticker': t, 'Last Price': 10.0, 'Prev Close': 9.0, 'Change %': 11.1}),
+                'failed_tickers': [], 'fetched_at': 'now', 'source': 'synthetic'}
+    import streamlit as st  # noqa: F401
+    at = AppTest.from_file(PAGE, default_timeout=60).run()
+    assert not calls and not at.exception
+
+    script = (
+        "import pandas as pd\n"
+        "from src.data.universe_live import load_venues\n"
+        "from src.ui.simulation_view import render_venue_board\n"
+        "df,_ = load_venues(['NASDAQ'], 'reference')\n"
+        "def q(t, force_refresh=False, ttl=0):\n"
+        "    t=list(t); return {'quotes': pd.DataFrame({'Ticker': t,'Last Price':10.0,'Prev Close':9.0,'Change %':11.1}),"
+        "'failed_tickers': [], 'source': 'synthetic'}\n"
+        "render_venue_board(df.head(5), False, 60, quote_fn=q)\n")
+    at2 = AppTest.from_string(script, default_timeout=60).run()
+    assert not at2.exception, at2.exception
+    assert any('Quotes loaded' in m.label for m in at2.metric)

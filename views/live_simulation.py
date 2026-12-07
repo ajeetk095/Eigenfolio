@@ -82,8 +82,11 @@ tb = page_toolbar('live_simulation', show=('mode', 'refresh', 'sync', 'reset', '
 mode = tb.mode
 keys_present = key_status()
 
+# Tabs report which one is open, so the board (network quotes), macro panel and directory are built only
+# when viewed — the simulation tab alone is rendered on every interaction.
 tab_sim, tab_live, tab_macro, tab_dir = st.tabs(
-    ['Simulation', 'Live market board', 'Macro & commodities', 'Markets directory'])
+    ['Simulation', 'Live market board', 'Macro & commodities', 'Markets directory'],
+    key='sim_tabs', on_change='rerun')
 
 with tab_sim:
     # ---- quick bar: time range + Run; a floating Run button stays visible while scrolling ------------------------------
@@ -97,14 +100,28 @@ with tab_sim:
         _pref_range = get_pref('range') if get_pref('range') in _presets else DEFAULT_PRESET
         preset = qb1.selectbox('Time range', _presets, index=_presets.index(_pref_range), key='sim_range',
                                help='Simulated window. Earlier prices are also downloaded for the strategy lookback.')
+        c_start = c_end = None
+        if preset == 'Custom':
+            _a = min(REF_END, today) if mode == 'tested' else today
+            d1, d2, _d3 = st.columns([1, 1, 2], vertical_alignment='bottom')
+            c_start = d1.date_input('Start date', value=_a - timedelta(days=365), min_value=date(2000, 1, 1),
+                                    max_value=today, key='sim_start_date', format='YYYY-MM-DD',
+                                    help='First day of the simulated window.')
+            c_end = d2.date_input('End date', value=_a, min_value=date(2000, 1, 1), max_value=today,
+                                  key='sim_end_date', format='YYYY-MM-DD',
+                                  help='Last day of the simulated window (not after today).')
+            _d3.caption('Pick any start and end date between 2000 and today. The strategy lookback is '
+                        'downloaded before the start date.')
     # ============================================================ 1. scope ==
     section('1 · Scope', 'Choose data source, markets, companies and period. Nothing runs until you press '
                          '“Run simulation”.')
     with filter_panel('Data source'):
-        d1, d2, d3 = st.columns(3)
-        demo = d1.toggle('Synthetic demo data', key='sim_demo',
-                         help='Offline, deterministic, clearly labelled — for exploring the app. '
-                              'Never market prices.')
+        d1, d2, d3 = st.columns([1.6, 1.2, 1.2])
+        source = d1.radio('Price data', ['live', 'demo'], horizontal=True, key='sim_source',
+                          format_func={'live': 'Live market data (Yahoo Finance)', 'demo': 'Synthetic demo'}.get,
+                          help='Live = real prices downloaded now. Synthetic = generated offline data, always '
+                               'labelled, never market prices.')
+        demo = source == 'demo'
         fresh = d2.checkbox('Bypass cache (download fresh prices)', key='sim_fresh') or tb.sync
         gap = d3.toggle('Fill US gaps from other providers', key='sim_gap',
                         value=any(keys_present.get(k) for k in ('POLYGON_API_KEY', 'FMP_API_KEY',
@@ -113,6 +130,20 @@ with tab_sim:
                              'misses (free tiers are tiny, so at most 8 symbols per run).')
         if demo:
             st.warning(f'{DEMO_LABEL}. Results are illustrative only.', icon=':material/science:')
+        else:
+            if st.button('Check live data connection', key='sim_check', icon=':material/network_check:',
+                         help='Downloads the last few days of SPY to prove live prices are reachable.'):
+                try:
+                    got = fetch_price_history_partial(['SPY'], (today - timedelta(days=12)).isoformat(),
+                                                      today.isoformat(), force_refresh=True)
+                    last = got['prices']['SPY'].dropna()
+                    st.success(f'Live prices reachable — SPY closed {last.iloc[-1]:,.2f} on {last.index[-1]:%d %b %Y} '
+                               f'(source: {got["source"]}).', icon=':material/check_circle:')
+                except Exception as exc:  # noqa: BLE001
+                    st.error(f'Live prices are not reachable from this server: {exc}. Check the network or '
+                             'switch Price data to Synthetic demo.', icon=':material/error:')
+        if demo:
+            pass
         elif mode == 'tested':
             st.caption(f'**Tested** — bundled company snapshots and a reference window ending {REF_END:%d %b %Y}. '
                        'Prices are still downloaded from Yahoo Finance; switch to Live for today’s lists and window.')
@@ -245,8 +276,7 @@ with tab_sim:
         a, b = st.columns([1, 1])
         custom = None
         if preset == 'Custom':
-            custom = b.date_input('Custom dates', value=(anchor - timedelta(days=365), anchor),
-                                  max_value=today, key='sim_custom_dates')
+            custom = (c_start, c_end)
         try:
             cust = custom if isinstance(custom, (tuple, list)) else None
             start, end = resolve_range(preset, anchor, cust)
@@ -405,7 +435,7 @@ with tab_sim:
                                 disabled=blocked, key='sim_run_fab', help='Run with the current settings')
         run = run or run_top or run_fab
         r2.caption(f'{len(selected)} instruments · base currency {base_ccy} · '
-                   f'{"synthetic demo data" if demo else "uploaded prices" if use_csv else "Yahoo Finance prices"}')
+                   f'{"synthetic demo data" if demo else "uploaded prices" if use_csv else "live Yahoo Finance prices"}')
         progress_slot = st.empty()
 
     if run:
@@ -487,7 +517,8 @@ with tab_sim:
         sym = currency_symbol(res.base_currency)
         st.caption(f'{STRATEGIES[res.config.strategy]["label"]} · {res.config.start} → {res.config.end} · '
                    f'{len(res.config.symbols)} instruments requested · base currency {res.base_currency} · '
-                   f'data: {res.source or "n/a"} · retrieved {res.fetched_at} UTC')
+                   f'data: {res.source or "n/a"} · last simulated day {res.equity.index[-1]:%d %b %Y} · '
+                   f'retrieved {res.fetched_at} UTC')
         if res.config.data_mode == 'demo':
             st.warning(f'{DEMO_LABEL}.', icon=':material/science:')
         for n in res.notes:
@@ -510,35 +541,38 @@ with tab_sim:
                       icon=':material/filter_alt:')
 
 with tab_live:
-    section('Live market board', 'Latest available quotes (each in its own currency) for the markets selected '
-                                 'in the Simulation tab.')
-    board_u = selected if len(selected) else pd.DataFrame()
-    if not len(board_u):
-        empty_state('No stocks selected', 'Pick at least one market and company in the Simulation tab.')
-    elif demo or use_csv:
-        empty_state('Live quotes unavailable', 'The board shows Yahoo quotes; turn off demo / custom data to use it.')
-    else:
-        with filter_panel('Refresh'):
-            l1, l2 = st.columns(2)
-            auto = l1.toggle('Auto-refresh', key='board_auto',
-                             help='Re-fetches quotes on an interval. Free Yahoo data is delayed.')
-            every = l2.selectbox('Every', [30, 60, 120, 300], index=1, key='board_every',
-                                 format_func=lambda s: f'{s} seconds', disabled=not auto)
-        render_venue_board(board_u, auto, int(every))
+    if tab_live.open:
+        section('Live market board', 'Latest available quotes (each in its own currency) for the markets selected '
+                                     'in the Simulation tab.')
+        board_u = selected if len(selected) else pd.DataFrame()
+        if not len(board_u):
+            empty_state('No stocks selected', 'Pick at least one market and company in the Simulation tab.')
+        elif demo or use_csv:
+            empty_state('Live quotes unavailable', 'The board shows Yahoo quotes; turn off demo / custom data to use it.')
+        else:
+            with filter_panel('Refresh'):
+                l1, l2 = st.columns(2)
+                auto = l1.toggle('Auto-refresh', key='board_auto',
+                                 help='Re-fetches quotes on an interval. Free Yahoo data is delayed.')
+                every = l2.selectbox('Every', [30, 60, 120, 300], index=1, key='board_every',
+                                     format_func=lambda s: f'{s} seconds', disabled=not auto)
+            render_venue_board(board_u, auto, int(every))
 
 with tab_macro:
-    section('Macro & commodities', 'Context from your configured providers. Calls happen only when you click.')
-    render_macro_panel()
+    if tab_macro.open:
+        section('Macro & commodities', 'Context from your configured providers. Calls happen only when you click.')
+        render_macro_panel()
 
 with tab_dir:
-    section('Markets directory', 'All 48 supported exchanges and venues.')
-    rows = []
-    for v in VENUES:
-        s = venue_status(v)
-        rows.append({'#': v.n, 'Market': v.short, 'Name': v.name, 'Region': v.region,
-                     'Countries': ', '.join(v.countries), 'Currency': v.currency, 'Type': v.kind,
-                     'Free data': {'full': 'Full', 'partial': 'Partial', 'none': 'Upload CSV'}[v.coverage],
-                     'Status': s['label'], 'Local time': s['local_time'], 'Note': v.note})
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
-    st.caption('Open/closed is approximate (holidays not modelled). "Upload CSV" venues have no free public '
-               'price source — supply your own prices in the Simulation tab.')
+    if tab_dir.open:
+        section('Markets directory', 'All 48 supported exchanges and venues.')
+        rows = []
+        for v in VENUES:
+            s = venue_status(v)
+            rows.append({'#': v.n, 'Market': v.short, 'Name': v.name, 'Region': v.region,
+                         'Countries': ', '.join(v.countries), 'Currency': v.currency, 'Type': v.kind,
+                         'Free data': {'full': 'Full', 'partial': 'Partial', 'none': 'Upload CSV'}[v.coverage],
+                         'Status': s['label'], 'Local time': s['local_time'], 'Note': v.note})
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width='stretch')
+        st.caption('Open/closed is approximate (holidays not modelled). "Upload CSV" venues have no free public '
+                   'price source — supply your own prices in the Simulation tab.')
