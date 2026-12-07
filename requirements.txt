@@ -16,4 +16,4 @@ plotly>=6.3,<7
 cvxpy>=1.9,<2
 PyPortfolioOpt>=1.5.5,<2
 yfinance>=0.2.66,<1
-requests>=2.32,<3
+requests>=2.34.2,<3
