@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1 — contact form
+- New **Contact** page (also linked from the footer and About): name, email, subject, message, Send. Sends through your SMTP secrets, sets Reply-To to the visitor, clears every field after a successful send, keeps them if validation fails.
+- Protection: header-injection stripping, length limits, honeypot, 30 s per-session cooldown, 20 messages/hour global cap, passwords never shown or logged.
+
 ## 2.2.0 — institutional review fixes
 **Quant correctness**
 - Sortino now uses root-mean-square shortfall below the risk-free rate over all days (was the std of below-target days).

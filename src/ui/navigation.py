@@ -52,6 +52,8 @@ PAGES: tuple[PageSpec, ...] = (
              'Defaults, data cache and data-source information.'),
     PageSpec('about', 'views/about.py', 'About', 'person', 'More',
              'The developer and the project.'),
+    PageSpec('contact', 'views/contact.py', 'Contact', 'mail', 'More',
+             'Send a message to the developer.'),
     PageSpec('legal', 'views/legal.py', 'Terms & Privacy', 'gavel', 'More',
              'Terms of use, privacy and data-source notices.'),
 )

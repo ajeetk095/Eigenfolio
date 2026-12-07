@@ -41,5 +41,8 @@ b1.link_button('Hire the developer', f"mailto:{DEVELOPER['email']}?subject=Hirin
                icon=':material/work:', width='stretch')
 b2.link_button('Connect on LinkedIn', DEVELOPER['linkedin'], icon=':material/link:', width='stretch')
 b3.link_button('Explore GitHub projects', DEVELOPER['github'], icon=':material/code:', width='stretch')
-b4.link_button('Contact by email', f"mailto:{DEVELOPER['email']}?subject=Project%20Enquiry",
-               icon=':material/mail:', width='stretch')
+try:
+    b4.page_link('views/contact.py', label='Contact form', icon=':material/mail:', width='stretch')
+except st.errors.StreamlitPageNotFoundError:      # page not registered (e.g. rendered standalone)
+    b4.link_button('Contact by email', f"mailto:{DEVELOPER['email']}?subject=Project%20Enquiry",
+                   icon=':material/mail:', width='stretch')

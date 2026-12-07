@@ -129,6 +129,7 @@ def render_footer() -> None:
         st.markdown('<div class="ef-footer"><h5>Legal</h5></div>', unsafe_allow_html=True)
         st.page_link(nav.page('legal').path, label='Terms & Privacy')
         st.page_link(nav.page('about').path, label='About')
+        st.page_link(nav.page('contact').path, label='Contact')
     with st.expander('Important information'):
         st.caption(config.DISCLAIMER)
         st.caption('Market data is delayed / end-of-day and may be unavailable. Simulations use '
