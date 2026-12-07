@@ -8,7 +8,7 @@ scipy>=1.16,<2
 scikit-learn>=1.7,<2
 
 # App framework & visualization
-streamlit>=1.50,<2
+streamlit>=1.68.0,<2
 plotly>=6.3,<7
 
 # Financial data & portfolio optimization
