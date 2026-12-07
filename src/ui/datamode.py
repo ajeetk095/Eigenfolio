@@ -22,7 +22,7 @@ import streamlit as st
 
 from .. import config
 from ..models.pipeline import metrics_table
-from .cache import get_result
+from .cache import get_result, sync_models
 from .components import data_freshness_bar, error_state
 from .prefs import DEFAULTS, apply_defaults, get_pref
 
@@ -81,7 +81,7 @@ def page_toolbar(page_key: str, *, show: tuple[str, ...] = ('mode', 'refresh', '
         st.session_state['ef_refresh_flag'] = True
 
     def _sync_cb() -> None:
-        get_result.clear()
+        sync_models()
         st.session_state['ef_force_fresh'] = True
 
     def _reset_cb() -> None:
@@ -132,7 +132,9 @@ def reference_fallback(reason: object) -> None:
     """Published figures shown — clearly labelled — when the provider cannot be reached."""
     error_state('Live recomputation is unavailable:', reason,
                 'The published reference figures below are static (from the assignment report). '
-                'They are not recomputed and are not market prices.')
+                'They are not recomputed and are not market prices. They use the report\'s original '
+                'conventions (sqrt(252)-scaled CVaR, notebook Sortino), so they are not directly '
+                'comparable with the corrected live figures.')
     rows = {m: p['test'] for m, p in config.REPORT_RESULTS.items()}
     st.markdown('**Published out-of-sample results (static, not recomputed)**')
     st.dataframe(pd.DataFrame(rows).T, width='stretch')

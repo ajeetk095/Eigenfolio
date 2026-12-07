@@ -66,3 +66,9 @@ python -m pytest tests/ -v
   deployed content as public.
 - No DDoS protection exists at the application layer (handled — partially —
   by the hosting platform).
+
+## Known limitation: API keys in query strings
+Polygon, FMP, Alpha Vantage and FRED accept the key only as a URL query parameter on their free tiers, so
+the key can appear in the provider's or an intermediary proxy's access logs. The app never logs, caches or
+displays keys (errors are redacted and the response cache excludes key parameters). Rotate keys periodically
+and use keys dedicated to this app.

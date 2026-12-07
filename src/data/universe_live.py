@@ -19,9 +19,9 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 from pathlib import Path
-from typing import Callable
+from collections.abc import Callable
 
 import numpy as np
 import pandas as pd
@@ -263,7 +263,7 @@ def live_universe(venue_id: str, force: bool = False, screen_fn: Callable | None
     cached = _cache_read(venue_id)
     if cached and not force and time.time() - cached[1] < LIVE_TTL_SECONDS:
         status.source, status.rows = 'live-cache', len(cached[0])
-        status.fetched_at = datetime.fromtimestamp(cached[1], timezone.utc).isoformat(timespec='seconds')
+        status.fetched_at = datetime.fromtimestamp(cached[1], UTC).isoformat(timespec='seconds')
         return cached[0], status
 
     if v.has_equities:
@@ -286,7 +286,7 @@ def live_universe(venue_id: str, force: bool = False, screen_fn: Callable | None
                 df['rank'] = np.arange(1, len(df) + 1)
             _cache_write(venue_id, df)
             status.source, status.rows = 'live', len(df)
-            status.fetched_at = datetime.now(timezone.utc).isoformat(timespec='seconds')
+            status.fetched_at = datetime.now(UTC).isoformat(timespec='seconds')
             if errors:
                 status.warnings.append('Some exchanges failed and are missing: ' + '; '.join(errors))
             return df, status
@@ -295,7 +295,7 @@ def live_universe(venue_id: str, force: bool = False, screen_fn: Callable | None
     # ---- fallbacks: stale cache → bundled snapshot -------------------------------
     if cached:
         status.source, status.rows, status.ok = 'stale-cache', len(cached[0]), False
-        status.fetched_at = datetime.fromtimestamp(cached[1], timezone.utc).isoformat(timespec='seconds')
+        status.fetched_at = datetime.fromtimestamp(cached[1], UTC).isoformat(timespec='seconds')
         status.message = 'Live listing unavailable — showing the last cached listing.'
         return cached[0], status
     ref = reference_universe(venue_id)

@@ -9,7 +9,7 @@ Live = latest data and live company lists; Both = same selection run on both win
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, UTC
 
 import pandas as pd
 import streamlit as st
@@ -17,7 +17,6 @@ import streamlit as st
 from src import config
 from src.data import providers
 from src.data.custom import CustomDataError, custom_universe, parse_price_csv
-from src.data.demo import DEMO_LABEL, fetch_demo_history
 from src.data.fx import BASE_CURRENCIES, currency_symbol, resolve_base_currency
 from src.data.loader import DataFetchError, fetch_price_history_partial
 from src.data.markets import BY_ID, REGIONS, VENUES, all_countries, major_currency, venues_in, venue_status
@@ -41,7 +40,7 @@ page_header('live_simulation')
 
 today = date.today()
 REF_END = date.fromisoformat(config.TEST_END)           # end of the reference (tested) window
-COVERAGE_ICON = {'full': '🟢', 'partial': '🟡', 'none': '⚪'}
+COVERAGE_ICON = {'full': '🟢 full', 'partial': '🟡 partial', 'none': '⚪ no free data'}
 EXTRA_CCY = ['AED', 'SAR', 'EGP', 'NGN', 'MAD', 'KZT', 'VND', 'PEN', 'COP', 'CLP', 'MYR', 'TRY', 'ZAR',
              'KRW', 'TWD', 'IDR', 'THB', 'PLN', 'ILS', 'MXN', 'KWD', 'QAR', 'PHP', 'SEK', 'NOK', 'DKK', 'NZD']
 OLD_PREF_TO_VENUES = {'US': ['NASDAQ'], 'IN': ['NSE'], 'BOTH': ['NASDAQ', 'NSE']}
@@ -91,7 +90,7 @@ tab_sim, tab_live, tab_macro, tab_dir = st.tabs(
 with tab_sim:
     # ---- quick bar: time range + Run; a floating Run button stays visible while scrolling ------------------------------
     st.markdown("""<style>.st-key-sim_runbar{padding:.5rem .75rem;border:1px solid rgba(128,128,128,.35);
-    border-radius:.75rem}.st-key-sim_fab{position:fixed;right:1.5rem;bottom:1.25rem;z-index:1000;width:auto;
+    border-radius:.75rem}@media (max-width:640px){.st-key-sim_fab{right:.5rem !important;left:.5rem;bottom:.5rem !important}.st-key-sim_fab button{width:100%}}.st-key-sim_fab{position:fixed;right:1.5rem;bottom:1.25rem;z-index:1000;width:auto;
     box-shadow:0 4px 14px rgba(0,0,0,.25);border-radius:.6rem}</style>""", unsafe_allow_html=True)
     runbar = st.container(key='sim_runbar')
     with runbar:
@@ -117,34 +116,26 @@ with tab_sim:
                          '“Run simulation”.')
     with filter_panel('Data source'):
         d1, d2, d3 = st.columns([1.6, 1.2, 1.2])
-        source = d1.radio('Price data', ['live', 'demo'], horizontal=True, key='sim_source',
-                          format_func={'live': 'Live market data (Yahoo Finance)', 'demo': 'Synthetic demo'}.get,
-                          help='Live = real prices downloaded now. Synthetic = generated offline data, always '
-                               'labelled, never market prices.')
-        demo = source == 'demo'
+        d1.markdown('**Price data: real market prices** (Yahoo Finance, gaps filled from your keyed providers). '
+                    'No synthetic data is ever used.')
         fresh = d2.checkbox('Bypass cache (download fresh prices)', key='sim_fresh') or tb.sync
         gap = d3.toggle('Fill US gaps from other providers', key='sim_gap',
                         value=any(keys_present.get(k) for k in ('POLYGON_API_KEY', 'FMP_API_KEY',
                                                                  'ALPHAVANTAGE_API_KEY')),
                         help='Uses your Polygon / FMP / Alpha Vantage keys for a few US symbols Yahoo '
                              'misses (free tiers are tiny, so at most 8 symbols per run).')
-        if demo:
-            st.warning(f'{DEMO_LABEL}. Results are illustrative only.', icon=':material/science:')
-        else:
-            if st.button('Check live data connection', key='sim_check', icon=':material/network_check:',
-                         help='Downloads the last few days of SPY to prove live prices are reachable.'):
-                try:
-                    got = fetch_price_history_partial(['SPY'], (today - timedelta(days=12)).isoformat(),
-                                                      today.isoformat(), force_refresh=True)
-                    last = got['prices']['SPY'].dropna()
-                    st.success(f'Live prices reachable — SPY closed {last.iloc[-1]:,.2f} on {last.index[-1]:%d %b %Y} '
-                               f'(source: {got["source"]}).', icon=':material/check_circle:')
-                except Exception as exc:  # noqa: BLE001
-                    st.error(f'Live prices are not reachable from this server: {exc}. Check the network or '
-                             'switch Price data to Synthetic demo.', icon=':material/error:')
-        if demo:
-            pass
-        elif mode == 'tested':
+        if st.button('Check live data connection', key='sim_check', icon=':material/network_check:',
+                     help='Downloads the last few days of SPY to prove live prices are reachable.'):
+            try:
+                got = fetch_price_history_partial(['SPY'], (today - timedelta(days=12)).isoformat(),
+                                                  today.isoformat(), force_refresh=True)
+                last = got['prices']['SPY'].dropna()
+                st.success(f'Live prices reachable — SPY closed {last.iloc[-1]:,.2f} on {last.index[-1]:%d %b %Y} '
+                           f'(source: {got["source"]}).', icon=':material/check_circle:')
+            except Exception as exc:  # noqa: BLE001
+                st.error(f'Live prices are not reachable from this server: {exc}. Check the network, '
+                         'or upload your own real prices in the Custom CSV section.', icon=':material/error:')
+        if mode == 'tested':
             st.caption(f'**Tested** — bundled company snapshots and a reference window ending {REF_END:%d %b %Y}. '
                        'Prices are still downloaded from Yahoo Finance; switch to Live for today’s lists and window.')
         elif mode == 'live':
@@ -168,7 +159,7 @@ with tab_sim:
         _keep_valid('sim_venues', venue_opts)
         venue_ids = st.multiselect(
             'Markets / exchanges', venue_opts, key='sim_venues',
-            format_func=lambda i: f'{COVERAGE_ICON[BY_ID[i].coverage]} {BY_ID[i].short} — {", ".join(BY_ID[i].countries)}',
+            format_func=lambda i: f'{BY_ID[i].short} — {", ".join(BY_ID[i].countries)} [{COVERAGE_ICON[BY_ID[i].coverage]}]',
             help='Equities, futures or both, depending on the venue.')
         chosen = [BY_ID[i] for i in venue_ids]
         for v in chosen:
@@ -178,7 +169,7 @@ with tab_sim:
             st.warning('Loading many markets live can take several minutes (Yahoo is paged 250 rows at a time).')
 
     # ---- universe ------------------------------------------------------------------------------
-    use_live_lists = mode != 'tested' and not demo
+    use_live_lists = mode != 'tested'
     ukey = (tuple(sorted(venue_ids)), 'live' if use_live_lists else 'reference')
     stored = st.session_state.get('sim_universe')
     load_clicked = False
@@ -193,7 +184,7 @@ with tab_sim:
                                           force=load_clicked and tb.sync,
                                           progress=lambda f, m: bar.progress(min(max(f, 0.0), 1.0), text=m))
             st.session_state['sim_universe'] = {'key': ukey, 'df': frame, 'status': statuses,
-                                                'at': datetime.now(timezone.utc).strftime('%H:%M UTC')}
+                                                'at': datetime.now(UTC).strftime('%H:%M UTC')}
             stored = st.session_state['sim_universe']
         finally:
             bar.empty()
@@ -334,7 +325,8 @@ with tab_sim:
             if v.benchmark:
                 bench_opts.setdefault(v.benchmark, f'{v.short} index ({v.benchmark})')
                 bench_ccy_of.setdefault(v.benchmark, v.currency)
-        legacy_ccy = {'NDX': 'USD', 'SPX': 'USD', 'NIFTY50': 'INR', 'NIFTY100': 'INR'}
+        legacy_ccy = {'NDX': 'USD', 'SPX': 'USD', 'NIFTY50': 'INR', 'NIFTY100': 'INR',
+                      'QQQ': 'USD', 'SPY': 'USD', 'NIFTYBEES': 'INR'}
         for k, (lab, sym, _fb) in BENCHMARKS.items():
             if k != 'NONE' and sym not in bench_opts:
                 bench_opts.setdefault(k, lab)
@@ -344,7 +336,8 @@ with tab_sim:
         if st.session_state.get('sim_bench') not in bench_opts:
             st.session_state['sim_bench'] = default_bench
         bench = q2.selectbox('Benchmark', list(bench_opts), format_func=bench_opts.get, key='sim_bench',
-                             disabled=use_csv, help='Converted to the base currency like the stocks. '
+                             disabled=use_csv, help='Converted to the base currency like the stocks. Index (^) benchmarks are '
+                                                    'price-only; the ETF options include dividends like the stocks. '
                                                     'Not available for uploaded prices.')
         rf_key = f'sim_rf_{base_ccy}'
         override = st.session_state.pop('sim_rf_override', None)
@@ -384,7 +377,7 @@ with tab_sim:
                                  disabled=not mc_on)
         mc_m = m4_.selectbox('Method', MC_METHODS, key='sim_mc_m', disabled=not mc_on)
 
-    data_label = 'custom' if use_csv else ('demo' if demo else ('live' if mode == 'live' else 'reference'))
+    data_label = 'custom' if use_csv else ('live' if mode == 'live' else 'reference')
 
     def make_cfg(s: date, e: date, label: str) -> SimulationConfig:
         return SimulationConfig(
@@ -397,7 +390,7 @@ with tab_sim:
             benchmark_currency=bench_ccy_of.get(bench, '') if not use_csv else '', data_mode=label)
 
     plan = ([('tested', start_ref, end_ref), ('live', start, end)] if mode == 'both'
-            else [(mode if not (demo or use_csv) else data_label, start, end)])
+            else [(mode if not use_csv else data_label, start, end)])
     cfgs = [(lab, make_cfg(s, e, 'reference' if lab == 'tested' else ('live' if lab == 'live' else data_label)))
             for lab, s, e in plan]
     cfg = cfgs[-1][1]
@@ -426,7 +419,7 @@ with tab_sim:
             qb2.caption(f'**{len(selected)}** instruments · {", ".join(BY_ID[v].short for v in venue_ids[:4])}'
                         f'{"…" if len(venue_ids) > 4 else ""} · {start:%d %b %Y} → {end:%d %b %Y} · base {base_ccy} · '
                         f'{STRATEGIES[strategy]["label"]} · '
-                        + ('synthetic demo' if demo else 'uploaded prices' if use_csv else
+                        + ('uploaded prices' if use_csv else
                            f'live lists loaded {_u["at"]}' if (use_live_lists and _u and _u["key"] == ukey) else
                            'press “Load live company lists” in Markets' if use_live_lists else 'bundled lists')
                         + (' · ⚠ fix the checks in step 3' if blocked else ''))
@@ -435,7 +428,7 @@ with tab_sim:
                                 disabled=blocked, key='sim_run_fab', help='Run with the current settings')
         run = run or run_top or run_fab
         r2.caption(f'{len(selected)} instruments · base currency {base_ccy} · '
-                   f'{"synthetic demo data" if demo else "uploaded prices" if use_csv else "live Yahoo Finance prices"}')
+                   f'{"uploaded prices" if use_csv else "live Yahoo Finance prices"}')
         progress_slot = st.empty()
 
     if run:
@@ -446,13 +439,10 @@ with tab_sim:
                 lo, hi = n / len(cfgs), (n + 1) / len(cfgs)
                 cb = (lambda f, msg, lo=lo, hi=hi: bar.progress(min(max(lo + (hi - lo) * f, 0.0), 1.0), text=msg))
                 kw = {}
-                if demo:
-                    kw['fetcher'] = fetch_demo_history
-                    kw['price_source'] = DEMO_LABEL
                 if use_csv:
                     kw['prices_override'] = custom_prices
                     kw['price_source'] = 'Custom uploaded prices'
-                if gap and not demo and not use_csv:
+                if gap and not use_csv:
                     kw['gap_filler'] = providers.fill_us_gaps
                 res, _ = run_simulation(c, selected, force_refresh=fresh, progress=cb, **kw)
                 results[lab] = res
@@ -519,8 +509,6 @@ with tab_sim:
                    f'{len(res.config.symbols)} instruments requested · base currency {res.base_currency} · '
                    f'data: {res.source or "n/a"} · last simulated day {res.equity.index[-1]:%d %b %Y} · '
                    f'retrieved {res.fetched_at} UTC')
-        if res.config.data_mode == 'demo':
-            st.warning(f'{DEMO_LABEL}.', icon=':material/science:')
         for n in res.notes:
             st.info(n, icon=':material/currency_exchange:')
         render_results(res, sym, False)
@@ -547,8 +535,8 @@ with tab_live:
         board_u = selected if len(selected) else pd.DataFrame()
         if not len(board_u):
             empty_state('No stocks selected', 'Pick at least one market and company in the Simulation tab.')
-        elif demo or use_csv:
-            empty_state('Live quotes unavailable', 'The board shows Yahoo quotes; turn off demo / custom data to use it.')
+        elif use_csv:
+            empty_state('Live quotes unavailable', 'The board shows Yahoo quotes; turn off custom data to use it.')
         else:
             with filter_panel('Refresh'):
                 l1, l2 = st.columns(2)

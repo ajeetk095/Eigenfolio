@@ -53,6 +53,10 @@ BENCHMARKS: dict[str, tuple[str, str, str | None]] = {
     'NIFTY50': ('NIFTY 50 (^NSEI)', '^NSEI', None),
     'NIFTY100': ('NIFTY 100 (^CNX100)', '^CNX100', '^NSEI'),
     'SPX': ('S&P 500 (^GSPC)', '^GSPC', None),
+    # Total-return proxies (ETF adjusted closes include dividends, like the stocks)
+    'QQQ': ('Nasdaq-100 total return (QQQ ETF)', 'QQQ', None),
+    'SPY': ('S&P 500 total return (SPY ETF)', 'SPY', None),
+    'NIFTYBEES': ('NIFTY 50 total return (NIFTYBEES ETF)', 'NIFTYBEES.NS', None),
     'NONE': ('No benchmark', '', None),
 }
 

@@ -5,8 +5,8 @@ Kept free of Streamlit so it can be tested and reused; the page passes a
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
-from typing import Callable
+from datetime import date, datetime, UTC
+from collections.abc import Callable
 
 import pandas as pd
 
@@ -93,7 +93,7 @@ def run_simulation(cfg: SimulationConfig, meta: pd.DataFrame, force_refresh: boo
         prices_override = prices_override.loc[(prices_override.index >= pd.Timestamp(start_dl))
                                               & (prices_override.index <= pd.Timestamp(end))]
         data = {'prices': prices_override[have], 'failed': [s for s in cfg.symbols if s not in have],
-                'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+                'fetched_at': datetime.now(UTC).isoformat(timespec='seconds'),
                 'source': price_source or 'Custom uploaded prices'}
         if not have:
             raise SimulationError('None of the selected symbols are columns of the uploaded price file.')
@@ -131,6 +131,10 @@ def run_simulation(cfg: SimulationConfig, meta: pd.DataFrame, force_refresh: boo
     bench, bench_label = (None, 'None') if custom and cfg.benchmark == 'NONE' else (
         fetch_benchmark(cfg.benchmark, start_dl, end.isoformat(), force_refresh, fetcher)
         if not custom else (None, 'None'))
+    if bench is not None and str(getattr(bench, 'name', '')).startswith('^'):
+        notes.append('The benchmark is a price index (no dividends) while stock prices are '
+                     'dividend-adjusted, so alpha and information ratio are slightly overstated. '
+                     'Choose a total-return ETF benchmark to remove this bias.')
     if bench is not None and cfg.benchmark_currency and not custom:
         try:
             conv, _, bn = convert_to_base(bench.to_frame('BENCH'), {'BENCH': cfg.benchmark_currency}, base,

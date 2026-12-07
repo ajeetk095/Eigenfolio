@@ -11,9 +11,9 @@ from src import config
 from src.data.loader import fetch_price_history
 from src.data.validation import compute_returns
 from src.models.pipeline import metrics_table
+from src.ui.safe import safe_csv
 from src.ui import charts as viz
-from src.ui.components import constraint_check_pills, data_freshness_bar, filter_panel, page_header, refresh_button, show_chart
-from src.ui.cache import get_result
+from src.ui.components import constraint_check_pills, page_header, show_chart
 from src.ui.datamode import model_result, page_toolbar
 from src.models.pipeline import weights_dict
 
@@ -88,10 +88,23 @@ if not table.empty:
     st.dataframe(table.style.format({'Weight': '{:.2%}', 'Ann. Return': '{:.2%}',
                                      'Ann. Vol': '{:.2%}', 'Sharpe': '{:.3f}'}),
                  width='stretch', hide_index=True)
-    st.download_button('Download filtered holdings CSV', table.to_csv(index=False).encode('utf-8'),
+    st.download_button('Download filtered holdings CSV', safe_csv(table, index=False),
                        file_name='eigenfolio_filtered_holdings.csv', mime='text/csv')
 else:
     st.info('No holdings match the selected filters.')
+
+with st.expander('How reliable is the out-of-sample ranking? (confidence intervals)'):
+    sig = result.get('significance') or {}
+    if sig:
+        st.dataframe(pd.DataFrame(sig).T.rename(columns={
+            'sharpe': 'Sharpe', 'low': '95% CI low', 'high': '95% CI high', 'n': 'Days',
+            'deflated_prob': 'Deflated Sharpe P(true>0)'}).style.format(
+            {'Sharpe': '{:.2f}', '95% CI low': '{:.2f}', '95% CI high': '{:.2f}',
+             'Deflated Sharpe P(true>0)': '{:.0%}'}), width='stretch')
+        st.caption('Block-bootstrap interval of the out-of-sample Sharpe ratio. With ~21 trading days the '
+                   'intervals overlap heavily, so the ranking between models is not statistically '
+                   'significant. The deflated Sharpe corrects for picking the best of four models. '
+                   f'Optimiser used: {result.get("solver", "n/a")}.')
 
 st.subheader('Risk–return map and efficient frontier')
 show_chart(viz.frontier_chart(result['frontier'],

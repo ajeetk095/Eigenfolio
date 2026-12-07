@@ -85,8 +85,8 @@ def render_header() -> None:
                 cls = 'open' if s['open'] else 'closed'
                 st.markdown(
                     f'<span class="ef-chip {cls}"><span class="ef-dot"></span>'
-                    f'{html.escape(s["exchange"])}: {s["label"]}</span> '
-                    f'<span class="ef-muted">{s["local_time"]}</span>', unsafe_allow_html=True)
+                    f'{html.escape(s["exchange"])}: {html.escape(str(s["label"]))}</span> '
+                    f'<span class="ef-muted">{html.escape(str(s["local_time"]))}</span>', unsafe_allow_html=True)
             st.markdown('**Notifications**')
             if not items:
                 st.caption('Nothing new. Simulation results and data issues appear here.')

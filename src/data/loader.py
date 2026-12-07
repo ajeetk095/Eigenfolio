@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import time
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, UTC
 
 import numpy as np
 import pandas as pd
@@ -155,7 +155,7 @@ def fetch_price_history(tickers: list[str], start: str, end: str,
 
     payload = {
         'prices': prices,
-        'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'fetched_at': datetime.now(UTC).isoformat(timespec='seconds'),
         'source': DATA_SOURCE_LABEL,
     }
     _cache_put(key, payload)
@@ -225,7 +225,7 @@ def fetch_latest_quotes(tickers: list[str],
     payload = {
         'quotes': pd.DataFrame(rows),
         'failed_tickers': errors,
-        'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+        'fetched_at': datetime.now(UTC).isoformat(timespec='seconds'),
         'source': DATA_SOURCE_LABEL,
     }
     _cache_put(key, payload)
@@ -274,7 +274,7 @@ def fetch_price_history_partial(tickers: list[str], start: str, end: str,
             except Exception:  # noqa: BLE001
                 frame = pd.DataFrame(columns=chunk, dtype=float)
             payload = {'prices': frame,
-                       'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds')}
+                       'fetched_at': datetime.now(UTC).isoformat(timespec='seconds')}
             if frame.notna().any().any():      # never cache a fully failed chunk
                 _cache_put(key, payload)
         frames.append(payload['prices'])

@@ -25,7 +25,7 @@ for key in MARKETS:
         label, css = (status['label'], 'open' if status['open'] else 'closed')
     except Exception:  # noqa: BLE001 - a status chip must never break the page
         label, css = MARKETS[key].exchange, 'closed'
-    chips += f'<span class="ef-chip {css}">{MARKETS[key].exchange}: {label}</span> '
+    chips += f'<span class="ef-chip {css}">{html.escape(MARKETS[key].exchange)}: {html.escape(str(label))}</span> '
 
 st.markdown(
     f'<div class="ef-hero"><h1>{config.APP_NAME}</h1><p>{config.APP_VALUE_PROP}</p>'

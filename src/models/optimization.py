@@ -14,6 +14,11 @@ import pandas as pd
 from scipy.optimize import minimize
 
 from ..config import MAX_WEIGHT, RF_ANNUAL
+from ..log import get_logger
+
+log = get_logger('optimization')
+# Which solver produced the most recent max-Sharpe weights (surfaced in the UI).
+LAST_SOLVER = {'name': ''}
 
 
 def _scipy_max_sharpe(mu: pd.Series, S: pd.DataFrame,
@@ -54,8 +59,12 @@ def max_sharpe_weights(mu: pd.Series, S: pd.DataFrame,
         ef = EfficientFrontier(mu, S, weight_bounds=(0, max_weight))
         ef.max_sharpe(risk_free_rate=risk_free_rate)
         wd = ef.clean_weights()
+        LAST_SOLVER['name'] = 'PyPortfolioOpt (CVXPY)'
         return np.array([wd[t] for t in tickers])
-    except Exception:
+    except Exception as exc:  # noqa: BLE001 - any solver failure -> documented SciPy fallback
+        log.warning('PyPortfolioOpt max_sharpe failed (%s: %s); using SciPy SLSQP fallback',
+                    type(exc).__name__, exc)
+        LAST_SOLVER['name'] = 'SciPy SLSQP (fallback)'
         return _scipy_max_sharpe(mu, S, max_weight)
 
 

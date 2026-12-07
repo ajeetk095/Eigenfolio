@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import time
 from datetime import date, timedelta
-from typing import Callable
+from collections.abc import Callable
 
 import pandas as pd
 import requests
@@ -47,9 +47,40 @@ def _need(name: str) -> str:
     return key
 
 
+_RESP_CACHE: dict = {}          # process-wide: protects the owner's free-tier quotas from repeat clicks
+_RESP_TTL_S = 3600
+
+
+def _cache_key(url: str, params: dict | None) -> str:
+    # the API key is deliberately excluded: it is constant per deployment and must never be stored
+    safe = sorted((k, str(v)) for k, v in (params or {}).items()
+                  if k.lower() not in ('api_key', 'apikey', 'key', 'token'))
+    return f'{url}?{safe}'
+
+
 def _get_json(url: str, key: str, params: dict | None = None, headers: dict | None = None,
               http_get: Callable = requests.get):
-    """GET and decode JSON; every failure becomes a redacted :class:`ProviderError`."""
+    """GET and decode JSON; every failure becomes a redacted :class:`ProviderError`.
+
+    Successful responses are cached for an hour (shared across sessions) when the default
+    HTTP client is used, so repeated button presses cannot burn provider quotas.
+    """
+    import time
+    ck = _cache_key(url, params) if http_get is requests.get else None
+    if ck:
+        hit = _RESP_CACHE.get(ck)
+        if hit and time.monotonic() - hit[0] < _RESP_TTL_S:
+            return hit[1]
+    data = _get_json_uncached(url, key, params, headers, http_get)
+    if ck:
+        if len(_RESP_CACHE) > 256:
+            _RESP_CACHE.clear()
+        _RESP_CACHE[ck] = (time.monotonic(), data)
+    return data
+
+
+def _get_json_uncached(url: str, key: str, params: dict | None, headers: dict | None,
+                       http_get: Callable):
     try:
         resp = http_get(url, params=params, headers={'User-Agent': USER_AGENT, **(headers or {})},
                         timeout=TIMEOUT)

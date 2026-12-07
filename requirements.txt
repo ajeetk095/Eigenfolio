@@ -17,6 +17,3 @@ cvxpy>=1.9,<2
 PyPortfolioOpt>=1.5.5,<2
 yfinance>=0.2.66,<1
 requests>=2.32,<3
-
-# The repository's test suite uses pytest; keep it installable in the same environment.
-pytest>=8.4,<10

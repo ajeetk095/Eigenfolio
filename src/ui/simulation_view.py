@@ -5,15 +5,17 @@ market board. Kept separate from the page script so the page stays a readable
 """
 from __future__ import annotations
 
+import html
 import io
 import json
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 import numpy as np
 import pandas as pd
 import streamlit as st
 
+from .safe import safe_csv
 from ..data.loader import DataFetchError, fetch_latest_quotes
 from ..data.markets import BY_ID, venue_status
 from ..data.universe import MARKETS, market_status
@@ -36,14 +38,14 @@ def build_zip(result: SimulationResult) -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
         for name, table in result.export_tables().items():
-            z.writestr(f'{name}.csv', table.to_csv())
+            z.writestr(f'{name}.csv', safe_csv(table))
         if result.projection:
-            z.writestr('projection_bands.csv', result.projection['bands'].to_csv())
+            z.writestr('projection_bands.csv', safe_csv(result.projection['bands']))
             z.writestr('projection_summary.json', json.dumps(result.projection['terminal'], indent=2))
         z.writestr('configuration.json', json.dumps(result.config.to_dict(), indent=2))
         z.writestr('README.txt', (
             'Eigenfolio live simulation export\n'
-            f'Generated: {datetime.now(timezone.utc).isoformat(timespec="seconds")} UTC\n'
+            f'Generated: {datetime.now(UTC).isoformat(timespec="seconds")} UTC\n'
             f'Data: {result.source} (retrieved {result.fetched_at} UTC)\n'
             'Historical simulation on today\'s index constituents (survivorship bias); '
             'educational use only, not investment advice.\n'))
@@ -283,7 +285,8 @@ def render_live_board(universe: pd.DataFrame, markets: list[str], auto: bool, ev
             s = market_status(k)
             cls = 'open' if s['open'] else 'closed'
             chips.append(f'<span class="ef-chip {cls}"><span class="ef-dot"></span>'
-                         f'{MARKETS[k].exchange}: {s["label"]} · {s["local_time"]}</span>')
+                         f'{html.escape(MARKETS[k].exchange)}: {html.escape(str(s["label"]))} · '
+                         f'{html.escape(str(s["local_time"]))}</span>')
         st.markdown(' '.join(chips) + ' <span class="ef-muted">· approximate; holidays not modelled</span>',
                     unsafe_allow_html=True)
         refresh = st.button('Refresh quotes', icon=':material/refresh:', key='board_refresh')
@@ -300,7 +303,7 @@ def render_live_board(universe: pd.DataFrame, markets: list[str], auto: bool, ev
         k[0].metric('Quotes loaded', f'{len(table)} / {len(universe)}', border=True)
         k[1].metric('Advancers / decliners', f'{adv} / {len(valid) - adv}', border=True)
         k[2].metric('Average change', pct(valid['Change'].mean()) if len(valid) else '—', border=True)
-        k[3].metric('Last updated', datetime.now(timezone.utc).strftime('%H:%M:%S UTC'), border=True,
+        k[3].metric('Last updated', datetime.now(UTC).strftime('%H:%M:%S UTC'), border=True,
                     help='Quote time depends on Yahoo Finance; free data is delayed.')
         if len(valid) >= 4:
             g, l = st.columns(2)
@@ -335,7 +338,8 @@ def render_venue_board(universe: pd.DataFrame, auto: bool, every: int, quote_fn=
             s = venue_status(v)
             cls = 'open' if s['open'] else 'closed'
             chips.append(f'<span class="ef-chip {cls}"><span class="ef-dot"></span>'
-                         f'{v.short}: {s["label"]} · {s["local_time"]}</span>')
+                         f'{html.escape(v.short)}: {html.escape(str(s["label"]))} · '
+                         f'{html.escape(str(s["local_time"]))}</span>')
         if chips:
             st.markdown(' '.join(chips) + ' <span class="ef-muted">· approximate; holidays not modelled</span>',
                         unsafe_allow_html=True)
@@ -363,7 +367,7 @@ def render_venue_board(universe: pd.DataFrame, auto: bool, every: int, quote_fn=
         k[0].metric('Quotes loaded', f'{len(q)} / {len(shown)}', border=True)
         k[1].metric('Advancers / decliners', f'{adv} / {len(valid) - adv}', border=True)
         k[2].metric('Average change', pct(valid['Change'].mean()) if len(valid) else '—', border=True)
-        k[3].metric('Last updated', datetime.now(timezone.utc).strftime('%H:%M:%S UTC'), border=True,
+        k[3].metric('Last updated', datetime.now(UTC).strftime('%H:%M:%S UTC'), border=True,
                     help='Quote time depends on Yahoo Finance; free data is delayed.')
         st.dataframe(q.sort_values('Change', ascending=False), hide_index=True, width='stretch',
                      column_config={'Change': st.column_config.NumberColumn('Change', format='percent'),

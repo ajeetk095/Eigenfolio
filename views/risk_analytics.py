@@ -6,11 +6,10 @@ import pandas as pd
 import streamlit as st
 
 from src import config
-from src.models.risk_metrics import (daily_var_es, effective_n,
+from src.models.risk_metrics import (portfolio_log_returns, daily_var_es, effective_n,
                               portfolio_metrics, risk_contributions)
 from src.ui import charts as viz
-from src.ui.components import data_freshness_bar, filter_panel, metric_tooltip, page_header, refresh_button, show_chart
-from src.ui.cache import get_result
+from src.ui.components import filter_panel, metric_tooltip, page_header, show_chart
 from src.ui.datamode import model_result, page_toolbar
 
 
@@ -32,7 +31,7 @@ st.subheader('Headline risk metrics — training period')
 k1, k2, k3, k4 = st.columns(4)
 k1.metric('Annualized volatility', f"{metrics['Ann. Vol']:.2%}")
 k2.metric('Maximum drawdown', f"{metrics['Max Drawdown']:.2%}")
-k3.metric('CVaR 95% (ann.)', f"{metrics['CVaR 95%']:.2%}")
+k3.metric('CVaR 95% (daily)', f"{metrics['CVaR 95%']:.2%}", help='Mean of the worst 5% of daily returns, unscaled. Report-style sqrt(252)-scaled figure: ' + f"{metrics['CVaR 95% (notebook, ann.)']:.2%}")
 k4.metric('Sharpe / Sortino',
           f"{metrics['Sharpe']:.2f} / {metrics['Sortino']:.2f}")
 
@@ -53,8 +52,8 @@ metric_tooltip(
     'CVaR / Expected Shortfall (95%)',
     'The average loss on the worst 5% of days.',
     'It describes a typical "very bad day", not just a threshold.',
-    'Computed on daily returns; the report annualises by √252 — the same '
-    'convention is used here for comparability.',
+    'Daily, unscaled historical expected shortfall (standard definition). The '
+    'submitted report scaled it by √252; that figure is shown in the tooltip.',
     'Based on only ~373 days; true tail events are rare and under-sampled.')
 metric_tooltip(
     'Sharpe & Sortino ratios', 'Return per unit of risk (Sortino counts downside only).',
@@ -81,7 +80,7 @@ with st.expander('Why can risk contribution differ from weight?'):
 
 # --------------------------------------------------------------- VaR/ES -----
 st.subheader('Daily VaR & Expected Shortfall (historical, 95%)')
-port_daily = ret_frame.values @ np.asarray(w)
+port_daily = portfolio_log_returns(w, ret_frame)
 vares = daily_var_es(port_daily, alpha=0.05)
 v1, v2 = st.columns(2)
 v1.metric('Daily VaR (95%)', f'{vares["VaR"]:.2%}',
@@ -89,8 +88,8 @@ v1.metric('Daily VaR (95%)', f'{vares["VaR"]:.2%}',
 v2.metric('Daily ES / CVaR (95%)', f'{vares["ES"]:.2%}',
           help='Average loss across those worst 5% of days.')
 st.caption('Convention: historical (non-parametric) daily log returns, '
-           'non-annualised figures as displayed; annualised variants in the '
-           'tables follow the report convention (√252).')
+           'non-annualised figures as displayed. Sortino uses root-mean-square '
+           'shortfall below the risk-free rate; wealth is built from simple returns.')
 
 # ----------------------------------------------------------- sensitivity ----
 st.subheader('Sensitivity — what if an asset is dropped?')

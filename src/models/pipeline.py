@@ -19,8 +19,10 @@ from ..data import loader as data_loader
 from ..data import validation as data_validation
 from . import backtesting, clustering
 from .denoising import lw_shrinkage
-from .optimization import combination_portfolio, efficient_frontier, max_sharpe_weights
-from .risk_metrics import METRIC_KEYS, portfolio_metrics
+from . import stats
+from .optimization import (LAST_SOLVER, combination_portfolio, efficient_frontier,
+                           max_sharpe_weights)
+from .risk_metrics import METRIC_KEYS, portfolio_log_returns, portfolio_metrics
 
 _RESULT_CACHE: dict = {}
 
@@ -128,8 +130,17 @@ def build_full_result(force_refresh: bool = False,
           if run_backtest else None)
     frontier = efficient_frontier(mu_s, S_s)
 
+    significance = {}
+    for name, w in methods.items():
+        r_test = portfolio_log_returns(w, test_ret)
+        ci = stats.bootstrap_sharpe_ci(r_test)
+        ci['deflated_prob'] = stats.deflated_sharpe(r_test, n_trials=len(methods))
+        significance[name] = ci
+
     result = {
         'mode': mode,
+        'solver': LAST_SOLVER['name'] or 'n/a',
+        'significance': significance,
         'windows': {'train': [str(train_ret.index[0].date()), str(train_ret.index[-1].date())],
                     'test': [str(test_ret.index[0].date()), str(test_ret.index[-1].date())]},
         'prices': prices,

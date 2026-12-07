@@ -53,7 +53,8 @@ def test_benchmark_converted_to_base():
 
 
 def test_unknown_currency_symbol_is_dropped_not_guessed():
-    meta = META.copy(); meta.loc[3, 'currency'] = 'XXX'
+    meta = META.copy()
+    meta.loc[3, 'currency'] = 'XXX'
     def no_xxx(tickers, start, end, **kw):          # a feed with no history for the unknown currency
         ok = [t for t in tickers if 'XXX' not in t]
         if not ok:

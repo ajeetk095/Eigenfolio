@@ -7,8 +7,7 @@ import streamlit as st
 from src.models.pipeline import metrics_table, winners_per_metric
 from src.models.risk_metrics import cumulative_returns, drawdown_series
 from src.ui import charts as viz
-from src.ui.components import data_freshness_bar, filter_panel, page_header, refresh_button, show_chart
-from src.ui.cache import get_result
+from src.ui.components import filter_panel, page_header, show_chart
 from src.ui.datamode import model_result, page_toolbar
 
 

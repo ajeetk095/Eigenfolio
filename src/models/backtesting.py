@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import BT_STEP, BT_WINDOW, MAX_WEIGHT, RF_ANNUAL, TRADING_DAYS
-from .risk_metrics import portfolio_metrics
+from .risk_metrics import portfolio_log_returns, portfolio_metrics
 
 
 def rolling_walk_forward(log_returns: pd.DataFrame, tickers: list[str],
@@ -54,7 +54,7 @@ def rolling_walk_forward(log_returns: pd.DataFrame, tickers: list[str],
             # Equal-weight fallback if the optimiser fails (near-singular S)
             w_bt = np.ones(len(tickers)) / len(tickers)
 
-        oos_dp = out_r.values @ w_bt
+        oos_dp = portfolio_log_returns(w_bt, out_r)
         oos_daily.extend(oos_dp.tolist())
         oos_dates.extend(out_r.index.tolist())
 

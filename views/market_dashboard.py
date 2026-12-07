@@ -6,11 +6,12 @@ from datetime import date
 import pandas as pd
 import streamlit as st
 
+from src.ui.safe import safe_csv
 from src import config
 from src.data.loader import DataFetchError, fetch_latest_quotes, fetch_price_history
 from src.data.validation import compute_returns
 from src.ui import charts as viz
-from src.ui.components import filter_panel, page_header, refresh_button, show_chart
+from src.ui.components import filter_panel, page_header, show_chart
 from src.ui.datamode import MODES, page_toolbar
 
 
@@ -125,7 +126,7 @@ def explore_history(prices: pd.DataFrame) -> None:
         'Latest price': '{:,.2f}', 'Period change %': '{:+.1f}%'}), width='stretch')
 
     with st.expander('Download selected historical prices'):
-        st.download_button('Download CSV', view.to_csv().encode('utf-8'),
+        st.download_button('Download CSV', safe_csv(view),
                            file_name='eigenfolio_market_history.csv', mime='text/csv')
 
 

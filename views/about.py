@@ -1,6 +1,8 @@
 """About the developer and the project."""
 from __future__ import annotations
 
+import html
+
 import streamlit as st
 
 from src.config import DEVELOPER
@@ -24,7 +26,7 @@ cols = st.columns(4)
 for i, skill in enumerate(DEVELOPER['skills']):
     with cols[i % 4]:
         st.markdown(f'<div class="ef-chip" style="width:100%;justify-content:center;'
-                    f'padding:8px 12px">{skill}</div>', unsafe_allow_html=True)
+                    f'padding:8px 12px">{html.escape(str(skill))}</div>', unsafe_allow_html=True)
 
 st.header('This project')
 st.markdown('''

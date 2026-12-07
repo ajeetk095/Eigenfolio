@@ -32,6 +32,21 @@ STRATEGIES: dict[str, dict] = {
         'help': 'Groups stocks by correlation, gives each cluster an equal budget, then '
                 'weights inside clusters by inverse volatility. The GWP3 ML method at scale.',
         'uses_cov': True},
+    'hrp': {
+        'label': 'Hierarchical risk parity (HRP)',
+        'help': 'Lopez de Prado: clusters stocks by correlation, then splits risk down the tree. '
+                'No matrix inversion, so it is stable when estimates are noisy.',
+        'uses_cov': True},
+    'min_cvar': {
+        'label': 'Minimum CVaR (95%)',
+        'help': 'Minimises the average loss on the worst 5% of historical days '
+                '(Rockafellar-Uryasev linear programme). Targets tail risk, not volatility.',
+        'uses_cov': False},
+    'max_diversification': {
+        'label': 'Maximum diversification',
+        'help': 'Maximises weighted-average volatility divided by portfolio volatility '
+                '(Choueifaty). Spreads risk across low-correlation stocks.',
+        'uses_cov': True},
     'momentum': {
         'label': 'Momentum (top-K)',
         'help': 'Holds the K stocks with the strongest trailing return (skipping the latest '

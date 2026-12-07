@@ -14,8 +14,7 @@ from src.models.recommendations import audience_view, generate_recommendations
 from src.models.risk_metrics import (cumulative_returns, portfolio_metrics,
                               risk_contributions)
 from src.ui import charts as viz
-from src.ui.components import data_freshness_bar, filter_panel, page_header, refresh_button, show_chart
-from src.ui.cache import get_result
+from src.ui.components import data_freshness_bar, filter_panel, page_header, show_chart
 from src.ui.datamode import model_result, page_toolbar
 from src.ui.glossary import GLOSSARY
 

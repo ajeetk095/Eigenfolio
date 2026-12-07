@@ -9,7 +9,7 @@ the same paths regardless of what else is selected.
 from __future__ import annotations
 
 import hashlib
-from datetime import date, datetime, timezone
+from datetime import date, datetime, UTC
 
 import numpy as np
 import pandas as pd
@@ -68,7 +68,7 @@ def fetch_demo_history(tickers: list[str], start: str, end: str, force_refresh: 
     if progress:
         progress(1.0, 'Generated synthetic demo prices.')
     return {'prices': frame, 'failed': [], 'source': DEMO_LABEL,
-            'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds')}
+            'fetched_at': datetime.now(UTC).isoformat(timespec='seconds')}
 
 
 def fetch_demo_quotes(tickers: list[str], force_refresh: bool = False, ttl: int = 0) -> dict:
@@ -80,4 +80,4 @@ def fetch_demo_quotes(tickers: list[str], force_refresh: bool = False, ttl: int 
         rows.append({'Ticker': t, 'Last Price': float(s.iloc[-1]), 'Prev Close': float(s.iloc[-2]),
                      'Change %': float(s.iloc[-1] / s.iloc[-2] - 1.0) * 100.0})
     return {'quotes': pd.DataFrame(rows), 'failed_tickers': [], 'source': DEMO_LABEL,
-            'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds')}
+            'fetched_at': datetime.now(UTC).isoformat(timespec='seconds')}

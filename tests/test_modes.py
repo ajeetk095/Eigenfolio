@@ -95,18 +95,11 @@ def test_both_mode_compares_two_windows():
     assert str(both['tested'].config.end) == '2025-07-31' and both['live'].config.end > both['tested'].config.end
 
 
-def test_demo_multi_venue_run_labels_synthetic():
-    at = AppTest.from_file(PAGE, default_timeout=180).run()
-    at.radio(key='sim_source').set_value('demo').run()
-    at.multiselect(key='sim_venues').set_value(['NASDAQ', 'LSEG', 'JPX', 'NSE']).run()
-    at.number_input(key='sim_topn').set_value(8).run()
-    at.slider(key='sim_maxw').set_value(20).run()
-    _run_sim(at)
+def test_no_synthetic_option_in_page():
+    at = AppTest.from_file(PAGE, default_timeout=120).run()
     assert not at.exception, at.exception
-    res = at.session_state['sim_result']['result']
-    assert res.config.data_mode == 'demo' and res.base_currency == 'USD'
-    assert 'Synthetic' in res.source
-    assert any('Synthetic' in w.value for w in at.warning)
+    assert 'sim_source' not in [r.key for r in at.radio]
+    assert not any('synthetic' in (r.label or '').lower() for r in at.radio)
 
 
 def test_reset_and_clear_buttons():
@@ -212,10 +205,9 @@ def test_live_source_is_default_and_uses_downloader_not_demo(monkeypatch):
         return orig(tickers, start, end, **kw)
     monkeypatch.setattr(service, 'fetch_price_history_partial', spy)
     at = AppTest.from_file(PAGE, default_timeout=120).run()
-    assert at.radio(key='sim_source').value == 'live'
     _run_sim(at)
     res = at.session_state['sim_result']['result']
-    assert seen and res.source == 'synthetic' and 'demo' not in res.config.data_mode   # fake loader stands in for Yahoo
+    assert seen and res.source == 'synthetic' and res.config.data_mode in ('reference', 'live')   # fake loader stands in for Yahoo
     next(b for b in at.button if b.key == 'sim_check').click()
     at.run()
     assert not at.exception, at.exception

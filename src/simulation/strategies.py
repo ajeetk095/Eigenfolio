@@ -16,10 +16,12 @@ import numpy as np
 import pandas as pd
 
 from ..config import TRADING_DAYS
+from ..log import get_logger
 from ..models.clustering import cluster_portfolio
 from ..models.optimization import enforce_cap_iterative
 from .models import SimulationConfig, SimulationError, STRATEGIES
 
+log = get_logger('strategies')
 _RIDGE = 1e-8
 
 
@@ -45,7 +47,8 @@ def estimate_moments(window: pd.DataFrame, denoise: bool,
 def _solve_cvxpy(problem, variable) -> np.ndarray | None:
     try:
         problem.solve()
-    except Exception:  # noqa: BLE001 - solver availability / numerical failure
+    except Exception as exc:  # noqa: BLE001 - solver availability / numerical failure
+        log.warning('cvxpy solve failed: %s', exc)
         return None
     if problem.status not in ('optimal', 'optimal_inaccurate') or variable.value is None:
         return None
@@ -103,6 +106,72 @@ def max_sharpe_weights(mu: np.ndarray, cov: np.ndarray, cap: float, rf: float) -
     return res.x
 
 
+def hrp_weights(window: pd.DataFrame) -> np.ndarray:
+    """Hierarchical Risk Parity (Lopez de Prado 2016): quasi-diagonalise, recursive bisection."""
+    from scipy.cluster.hierarchy import leaves_list, linkage
+    from scipy.spatial.distance import squareform
+    cov = np.cov(window.values, rowvar=False)
+    sd = np.sqrt(np.diag(cov))
+    corr = np.clip(cov / np.outer(sd, sd), -1.0, 1.0)
+    dist = np.sqrt(np.clip((1.0 - corr) / 2.0, 0.0, None))
+    np.fill_diagonal(dist, 0.0)
+    order = list(leaves_list(linkage(squareform(dist, checks=False), method='single')))
+
+    def cluster_var(idx):
+        c = cov[np.ix_(idx, idx)]
+        ivp = 1.0 / np.diag(c)
+        ivp /= ivp.sum()
+        return float(ivp @ c @ ivp)
+
+    w = pd.Series(1.0, index=order)
+    items = [order]
+    while items:
+        items = [h[i:j] for h in items if len(h) > 1
+                 for i, j in ((0, len(h) // 2), (len(h) // 2, len(h)))]
+        for k in range(0, len(items), 2):
+            left, right = items[k], items[k + 1]
+            vl, vr = cluster_var(left), cluster_var(right)
+            alpha = 1.0 - vl / (vl + vr)
+            w[left] *= alpha
+            w[right] *= 1.0 - alpha
+    out = np.zeros(cov.shape[0])
+    out[w.index.values] = w.values
+    return out
+
+
+def min_cvar_weights(window: pd.DataFrame, cap: float, alpha: float = 0.05) -> np.ndarray:
+    """Minimum historical CVaR (Rockafellar-Uryasev LP); falls back to min variance."""
+    n = window.shape[1]
+    try:
+        import cvxpy as cp
+        r = np.expm1(window.values)
+        w, z, t = cp.Variable(n), cp.Variable(len(r)), cp.Variable()
+        prob = cp.Problem(
+            cp.Minimize(t + cp.sum(z) / (alpha * len(r))),
+            [z >= 0, z >= -r @ w - t, cp.sum(w) == 1, w >= 0, w <= cap])
+        out = _solve_cvxpy(prob, w)
+        if out is not None:
+            return out
+    except ImportError:
+        pass
+    log.warning('min_cvar solver unavailable; using minimum variance instead')
+    return min_variance_weights(np.cov(window.values, rowvar=False) * TRADING_DAYS, cap)
+
+
+def max_diversification_weights(cov: np.ndarray, cap: float) -> np.ndarray:
+    """Maximise (w'sigma)/sqrt(w'Cw) with SLSQP, long-only and capped."""
+    from scipy.optimize import minimize
+    n = len(cov)
+    sig = np.sqrt(np.diag(cov))
+    res = minimize(lambda v: -(v @ sig) / math.sqrt(max(v @ cov @ v, 1e-12)),
+                   np.full(n, 1.0 / n), bounds=[(0, cap)] * n,
+                   constraints=[{'type': 'eq', 'fun': lambda v: v.sum() - 1.0}],
+                   method='SLSQP', options={'maxiter': 500, 'ftol': 1e-10})
+    if not res.success:
+        log.warning('max_diversification SLSQP did not converge (%s)', res.message)
+    return res.x
+
+
 # ----------------------------------------------------------- post-process ---
 def finalize_weights(w: np.ndarray, cap: float, min_weight: float = 0.0) -> np.ndarray:
     """Clean a raw weight vector: long-only, optional minimum size, cap, sum to 1."""
@@ -152,6 +221,14 @@ def compute_weights(window: pd.DataFrame, cfg: SimulationConfig) -> pd.Series:
         k = int(min(max(cfg.top_k, math.ceil(1.0 / cap)), len(cols)))
         raw = pd.Series(0.0, index=cols)
         raw[score.nlargest(k).index] = 1.0
+    elif s in ('hrp', 'min_cvar'):
+        vals = hrp_weights(clean) if s == 'hrp' else min_cvar_weights(clean, cap)
+        raw = pd.Series(0.0, index=cols)
+        raw[list(clean.columns)] = vals
+    elif s == 'max_diversification':
+        _, cov = estimate_moments(clean, cfg.denoise, cfg.mu_shrinkage)
+        raw = pd.Series(0.0, index=cols)
+        raw[list(clean.columns)] = max_diversification_weights(cov, cap)
     elif s == 'cluster_rp':
         k = int(max(2, min(cfg.n_clusters, len(clean.columns) - 1)))
         res = cluster_portfolio(clean, list(clean.columns), n_clusters=k)

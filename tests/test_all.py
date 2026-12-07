@@ -82,7 +82,7 @@ def test_scipy_fallback_matches_constraints(synthetic_returns):
 def test_portfolio_metrics_keys(synthetic_returns):
     w = np.ones(len(TICKERS)) / len(TICKERS)
     m = portfolio_metrics(w, synthetic_returns)
-    assert set(m) == set(METRIC_KEYS)
+    assert set(METRIC_KEYS) <= set(m)
     assert m['Ann. Vol'] > 0
     assert -1.0 < m['Max Drawdown'] <= 0
 

@@ -202,3 +202,10 @@ returns and not personalized financial advice. See the in-app disclaimer.
 GitHub: <https://github.com/ajeetk095> ·
 LinkedIn: <https://www.linkedin.com/in/ajeek095/> ·
 Email: ajeetk095@gmail.com
+
+
+## Methodology notes (2.2.0)
+- Metrics follow standard definitions (see `src/models/risk_metrics.py`). The submitted GWP3 report used notebook conventions for Sortino and CVaR; both are still reported, labelled `(notebook)`, for comparison.
+- The out-of-sample window is ~21 trading days, so rankings between models are **not statistically significant**; the app shows bootstrap confidence intervals to make this visible.
+- Live data only: no synthetic prices are used anywhere in the app. See `CHANGELOG.md` for limitations.
+- Development: `pip install -r requirements-dev.txt`, `ruff check .`, `pytest`. Container: `docker build -t eigenfolio . && docker run -p 8501:8501 eigenfolio`.

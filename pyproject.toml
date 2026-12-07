@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["notebooks", "research", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = ["E501", "B008", "UP037", "B905", "E731", "E741", "B023", "B007"]
+
+[tool.ruff.lint.per-file-ignores]
+"views/*" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Solution may be inaccurate:UserWarning"]

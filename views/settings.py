@@ -35,8 +35,11 @@ with filter_panel('Defaults'):
                              help='Tested is the reproducible reference run; Live fetches the latest data.')
     a, b = st.columns(2)
     if a.button('Save defaults', type='primary', icon=':material/save:'):
-        set_pref('country', country); set_pref('range', rng); set_pref('strategy', strategy)
-        set_pref('mode', mode_pref); set_mode(mode_pref)
+        set_pref('country', country)
+        set_pref('range', rng)
+        set_pref('strategy', strategy)
+        set_pref('mode', mode_pref)
+        set_mode(mode_pref)
         st.toast('Defaults saved for this session.', icon=':material/check_circle:')
     if b.button('Reset to factory defaults', icon=':material/restart_alt:'):
         for k, v in DEFAULTS.items():

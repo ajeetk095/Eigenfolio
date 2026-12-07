@@ -12,7 +12,7 @@ unconverted prices ignore FX moves entirely, so this step is mandatory for multi
 """
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 import pandas as pd
 

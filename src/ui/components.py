@@ -10,7 +10,7 @@ from contextlib import contextmanager
 import streamlit as st
 
 from . import navigation as nav
-from .cache import get_result
+from .cache import get_result, sync_models
 
 
 # ---------------------------------------------------------------- structure --
@@ -107,7 +107,7 @@ def refresh_button(container=None, key: str = 'refresh') -> bool:
         help='Bypass the two-hour Yahoo Finance cache and fetch again now. '
              'Data availability and quote delay depend on Yahoo Finance.')
     if clicked:
-        get_result.clear()
+        sync_models()
     return clicked
 
 
